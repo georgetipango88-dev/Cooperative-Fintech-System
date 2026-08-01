@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooperative FinTech System — One platform for Chamas, SACCOs, Businesses and Government Financial Services</title>
+<meta name="description" content="The Cooperative FinTech System unites Chamas, SACCOs, individual businesses and government financial services on one platform: one verified identity, one transaction ledger, one credit score.">
+<meta name="keywords" content="cooperative fintech Kenya, chama software, SACCO management system, credit score, Hustler Fund, Uwezo Fund, AGPO, financial inclusion, MSME marketplace">
+<meta name="theme-color" content="#062E29">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cooperative FinTech System — One account, four financial worlds">
+<meta property="og:description" content="Chamas, SACCOs, businesses and government financial services on a single platform, with one verified identity feeding one credit score.">
+<meta property="og:locale" content="en_KE">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cooperative FinTech System","applicationCategory":"FinanceApplication","operatingSystem":"Android, iOS, Web, future USSD/SMS","description":"Integrated cooperative finance platform covering Chama, SACCO, Business and Government Services modules with shared savings, loans, transactions and credit scoring.","offers":{"@type":"Offer","price":"0","priceCurrency":"KES"},"audience":{"@type":"Audience","audienceType":"Chamas, SACCOs, MSMEs, government fund applicants, cooperative regulators"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#04211D;--ink2:#062E29;--panel:#0A423B;--panel2:#0E534A;
+    --teal:#0E6E5C;--teal-dp:#0A5446;--mint:#4FC3A1;--mint-soft:#E4F3EC;
+    --gold:#E9A63B;--gold-dp:#B8801F;--gold-soft:#FBF2DF;
+    --canvas:#F5F9F8;--card:#FFFFFF;--line:#DCE8E5;--line-2:#EDF3F1;
+    --text:#12312C;--muted:#657C77;--ok:#1E7F5C;--warn:#C07A12;--bad:#B3402C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;
+    background:radial-gradient(ellipse at 4% 2%,rgba(79,195,161,.10),transparent 30%),
+      radial-gradient(ellipse at 96% 98%,rgba(233,166,59,.10),transparent 34%),var(--canvas);
+    color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:700;line-height:1.14;letter-spacing:-.02em}
+  a{color:var(--teal)}
+  :focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+  .shell{display:flex;min-height:100vh}
+  .side{width:266px;flex-shrink:0;background:linear-gradient(174deg,var(--ink) 0%,var(--ink2) 45%,#0B4A41 100%);
+    color:#D9EBE6;padding:20px 15px 30px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+  .brand .glyph{width:42px;height:42px;border-radius:12px;background:var(--gold);display:grid;place-items:center;
+    font-size:1.2rem;flex-shrink:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+  .brand b{font-family:'Sora';font-size:.96rem;font-weight:800;display:block;line-height:1.15;color:#fff;letter-spacing:-.02em}
+  .brand span{font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .tagline{font-size:.69rem;opacity:.78;margin:12px 3px 15px;border-left:2px solid var(--gold);padding-left:9px;line-height:1.45}
+  .navhead{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;opacity:.45;margin:15px 8px 5px}
+  nav button{width:100%;text-align:left;background:none;border:none;color:#D9EBE6;font-family:'Inter';font-size:.845rem;
+    padding:8px 11px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:9px;margin-bottom:2px;
+    transition:.16s;opacity:.86}
+  nav button:hover{background:rgba(255,255,255,.09);opacity:1}
+  nav button.on{background:var(--gold);color:var(--ink);font-weight:600;opacity:1}
+  nav .ic{width:18px;text-align:center;font-size:.92rem}
+  nav .mno{margin-left:auto;font-size:.58rem;opacity:.45;font-family:'JetBrains Mono'}
+  nav button.on .mno{opacity:.65}
+  .cta-side{margin-top:16px;width:100%;background:var(--mint);color:var(--ink);border:none;border-radius:11px;padding:11px;
+    font-family:'Sora';font-weight:700;font-size:.83rem;cursor:pointer;box-shadow:0 4px 14px rgba(79,195,161,.28);
+    transition:.15s;line-height:1.25}
+  .cta-side:hover{background:#3FB893}
+  .cta-side small{display:block;font-family:Inter;font-weight:400;font-size:.63rem;opacity:.75;margin-top:2px}
+  .side-note{font-size:.61rem;opacity:.5;margin-top:18px;line-height:1.45;border-top:1px solid rgba(255,255,255,.12);padding-top:11px}
+
+  .main{flex:1;min-width:0}
+  .topbar{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;
+    align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);flex-wrap:wrap}
+  .who{display:flex;align-items:center;gap:11px}
+  .av{width:36px;height:36px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-weight:600;font-size:.76rem;font-family:'Sora'}
+  .seg{display:flex;gap:3px;background:var(--line-2);padding:3px;border-radius:10px;flex-wrap:wrap}
+  .seg button{border:none;background:none;padding:5px 10px;border-radius:7px;font-family:'Inter';font-size:.72rem;
+    cursor:pointer;color:var(--muted);font-weight:500;transition:.14s}
+  .seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.09);font-weight:600}
+  .demo-flag{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold-dp);
+    padding:4px 9px;border-radius:20px;font-weight:700;border:1px solid #EFD9AB}
+  .mobnav{display:none}
+
+  .wrap{padding:24px;max-width:1180px;margin:0 auto}
+  .page{display:none;animation:fade .34s ease}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+  .modtag{display:inline-flex;align-items:center;gap:7px;background:var(--ink2);color:var(--mint);font-size:.63rem;
+    letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:9px}
+  .modtag i{font-style:normal;font-family:'JetBrains Mono';color:var(--gold)}
+  .eyebrow{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dp);font-weight:700;margin-bottom:7px}
+  .ph1{font-size:1.95rem;margin-bottom:6px}
+  .lead{color:var(--muted);max-width:690px;margin-bottom:20px;font-size:.94rem}
+  .grid{display:grid;gap:15px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  .g21{grid-template-columns:2fr 1fr}.g12{grid-template-columns:1fr 2fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px}
+  .card.tint{background:linear-gradient(160deg,#fff,#F1F7F5)}
+  .card.dark{background:var(--ink2);color:#CFE4DE;border-color:var(--panel)}
+  .card.dark h3,.card.dark h4{color:#fff}
+  .card.gold{background:var(--gold-soft);border-color:#EFD9AB}
+  .stat .n{font-family:'Sora';font-size:1.8rem;font-weight:800;line-height:1;color:var(--teal);letter-spacing:-.035em}
+  .stat .n.g{color:var(--gold-dp)}
+  .stat .l{font-size:.7rem;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.07em;line-height:1.35}
+  .stat .d{font-size:.69rem;margin-top:8px;display:inline-block;padding:2px 8px;border-radius:20px;font-weight:600}
+  .up{background:var(--mint-soft);color:var(--ok)}.dn{background:#F7E4DF;color:var(--bad)}.neu{background:var(--line-2);color:var(--muted)}
+  .pill{display:inline-block;font-size:.61rem;font-weight:700;letter-spacing:.05em;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+  .b-good{background:var(--mint-soft);color:var(--ok)}.b-warn{background:var(--gold-soft);color:var(--warn)}
+  .b-bad{background:#F7E4DF;color:var(--bad)}.b-ink{background:var(--line-2);color:var(--muted)}
+  .b-gold{background:var(--gold);color:var(--ink)}.b-teal{background:var(--teal);color:#fff}
+  .btn{font-family:'Inter';font-weight:600;font-size:.82rem;padding:10px 17px;border-radius:10px;border:none;cursor:pointer;transition:.16s}
+  .btn-p{background:var(--teal);color:#fff}.btn-p:hover{background:var(--teal-dp)}
+  .btn-g{background:var(--gold);color:var(--ink)}.btn-g:hover{background:var(--gold-dp);color:#fff}
+  .btn-m{background:var(--mint);color:var(--ink)}.btn-m:hover{background:#3FB893}
+  .btn-o{background:none;border:1.5px solid var(--line);color:var(--text)}.btn-o:hover{border-color:var(--teal)}
+  .btn-lg{padding:13px 23px;font-size:.93rem;border-radius:12px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  table{width:100%;border-collapse:collapse;font-size:.83rem}
+  th{text-align:left;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:2px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tr:hover td{background:#F6FAF9}
+  .sec-title{font-size:1.16rem;margin:25px 0 12px;display:flex;align-items:center;gap:10px}
+  .sec-title::before{content:"";width:5px;height:20px;background:var(--gold);border-radius:3px;flex-shrink:0}
+  .muted{color:var(--muted);font-size:.84rem}
+  .tiny{font-size:.72rem;color:var(--muted);line-height:1.45}
+  .kbar{height:8px;border-radius:6px;background:var(--line-2);overflow:hidden;margin-top:6px}
+  .kbar i{display:block;height:100%;border-radius:6px;transition:.45s;background:var(--teal)}
+  .note{background:var(--gold-soft);border:1px solid #EFD9AB;border-radius:11px;padding:12px 15px;font-size:.78rem;
+    color:#7A5210;line-height:1.5;margin:14px 0}
+  .note b{color:#63430C}
+  .framework{border-left:4px solid var(--mint);padding:11px 14px;background:#EDF7F3;border-radius:0 10px 10px 0;margin-bottom:10px}
+  .framework b{font-family:'Sora';color:var(--teal-dp)}
+
+  .hero{background:linear-gradient(148deg,var(--ink) 0%,var(--ink2) 55%,#0C4C42 100%);border-radius:20px;
+    padding:32px 34px;color:#CFE4DE;position:relative;overflow:hidden;margin-bottom:18px}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:290px;height:290px;border-radius:50%;
+    background:radial-gradient(circle,rgba(79,195,161,.20),transparent 68%)}
+  .hero h1{color:#fff;font-size:2.35rem;font-weight:800;max-width:660px;margin-bottom:10px;letter-spacing:-.04em;position:relative}
+  .hero h1 em{font-style:normal;color:var(--mint)}
+  .hero .sub{max-width:600px;opacity:.9;margin-bottom:18px;position:relative;font-size:.96rem}
+  .hero .cta{display:flex;gap:11px;flex-wrap:wrap;position:relative}
+  .trust{display:flex;gap:15px;flex-wrap:wrap;margin-top:19px;font-size:.72rem;opacity:.88;position:relative}
+
+  /* module map */
+  .mmap{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 11px;cursor:pointer;
+    transition:.18s;text-align:left;position:relative}
+  .mod:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 6px 18px rgba(6,46,41,.08)}
+  .mod .no{font-family:'JetBrains Mono';font-size:.62rem;color:var(--gold-dp);font-weight:600}
+  .mod .em{font-size:1.25rem;display:block;margin:4px 0 3px}
+  .mod b{display:block;font-size:.78rem;line-height:1.25}
+  .mod span{font-size:.64rem;color:var(--muted);display:block;margin-top:3px;line-height:1.3}
+  .mod.live::after{content:"LIVE";position:absolute;top:9px;right:9px;font-size:.5rem;font-weight:700;
+    background:var(--mint-soft);color:var(--ok);padding:2px 5px;border-radius:8px;letter-spacing:.06em}
+
+  /* worlds */
+  .world{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;position:relative;overflow:hidden}
+  .world .wem{font-size:1.5rem}
+  .world h4{margin:7px 0 5px;font-size:1rem}
+
+  /* ledger */
+  .je{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;font-family:'JetBrains Mono',monospace}
+  .je-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+  .je-id{font-family:'Sora';font-size:1.06rem;font-weight:700;letter-spacing:-.02em}
+  .je-line{display:flex;align-items:center;gap:10px;background:#F4F9F7;border-radius:8px;padding:10px 12px;margin-top:8px;
+    font-size:.8rem;animation:slidein .34s ease}
+  @keyframes slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+  .je-line .dc{font-weight:600;width:22px;flex-shrink:0}
+  .je-line .dc.dr{color:var(--teal)}.je-line .dc.cr{color:var(--gold-dp)}
+  .je-line .acct{flex:1;min-width:0}.je-line .amt{font-weight:600;white-space:nowrap}
+  .je-check{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:11px;
+    border-top:1px solid var(--line);font-size:.79rem}
+  .je-check b{color:var(--ok)}.je-check.fail b{color:var(--bad)}
+  .console{background:var(--ink);color:#B9DED3;border-radius:13px;padding:15px;font-family:'JetBrains Mono',monospace;
+    font-size:.74rem;min-height:180px;max-height:300px;overflow-y:auto;line-height:1.75}
+  .console .t{color:#5C7A72}.console .a{color:var(--gold)}.console .g{color:#8FE3BC}
+  .console .w{color:#F0D27A}.console .x{color:#FF9B6B;font-weight:600}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+  .step{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 9px;text-align:center;transition:.24s}
+  .step.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,166,59,.22);transform:translateY(-3px)}
+  .step.done{border-color:var(--ok);background:#EFF8F3}
+  .step .ring{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
+    font-size:1rem;background:var(--line-2)}
+  .step.active .ring{background:var(--gold)}.step.done .ring{background:#CDEBDD}
+  .step b{font-size:.75rem;display:block}
+  .step .role{font-size:.57rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+  .ring-wrap{position:relative;width:180px;height:180px;margin:0 auto}
+  .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-num .v{font-family:'Sora';font-size:2.5rem;font-weight:800;line-height:1;letter-spacing:-.04em}
+  .ring-num .o{font-size:.66rem;color:var(--muted);font-family:'JetBrains Mono'}
+  .ring-num .l{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+  .ind{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  .ind-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .ind-head .label{font-weight:600;font-size:.84rem;display:flex;align-items:center;gap:8px}
+  .ind-head .wpill{font-size:.59rem;background:var(--line-2);color:var(--muted);padding:2px 7px;border-radius:10px;font-weight:700}
+  .ind input[type=range]{width:100%;accent-color:var(--teal)}
+  .ind .scale{display:flex;justify-content:space-between;font-size:.65rem;color:var(--muted);margin-top:2px}
+  .ind .contrib{font-size:.71rem;color:var(--muted);margin-top:4px}
+  .bands{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+  .band{border-radius:9px;padding:9px 8px;text-align:center;font-size:.68rem}
+  .band b{display:block;font-family:'Sora';font-size:.78rem}
+  .band.on{outline:2.5px solid var(--gold);outline-offset:1px}
+
+  .funnel{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+  .fbar{border-radius:12px;padding:14px 18px;color:#fff;transition:.3s;cursor:pointer;overflow:hidden}
+  .fbar:hover{transform:translateX(4px)}
+  .fbar .k{font-family:'Sora';font-weight:800;font-size:.96rem;letter-spacing:.04em}
+  .fbar .v{font-family:'Sora';font-weight:800;font-size:1.3rem;letter-spacing:-.03em;line-height:1.1}
+  .fbar .d{font-size:.75rem;opacity:.92;margin-top:3px;max-width:540px}
+  .fbar.tam{background:linear-gradient(100deg,var(--ink2),var(--teal));width:100%}
+  .fbar.sam{background:linear-gradient(100deg,var(--teal),#25947C);width:72%}
+  .fbar.som{background:linear-gradient(100deg,var(--gold-dp),var(--gold));color:var(--ink);width:44%}
+  @media(max-width:880px){.fbar.sam,.fbar.som{width:100%}}
+  .mrow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+  .mrow .mlab{width:112px;flex-shrink:0;font-size:.75rem;color:var(--muted)}
+  .mrow .mtrack{flex:1;height:21px;background:var(--line-2);border-radius:6px;overflow:hidden}
+  .mrow .mfill{height:100%;border-radius:6px;background:var(--teal);transition:width .7s ease}
+  .mrow .mval{width:78px;text-align:right;font-family:'Sora';font-weight:700;font-size:.81rem;flex-shrink:0}
+
+  .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:9px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.16s;text-align:left}
+  .cat:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 5px 16px rgba(6,46,41,.07)}
+  .cat.on{border-color:var(--teal);background:var(--mint-soft)}
+  .cat .ce{font-size:1.3rem}.cat b{display:block;font-size:.8rem;margin-top:5px}
+  .cat span{font-size:.66rem;color:var(--muted)}
+  .listing{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:12px;
+    align-items:flex-start;transition:.16s}
+  .listing:hover{border-color:var(--mint);box-shadow:0 5px 16px rgba(6,46,41,.06)}
+  .listing .lem{font-size:1.6rem;flex-shrink:0;width:44px;height:44px;border-radius:11px;background:var(--line-2);
+    display:grid;place-items:center}
+  .listing .price{font-family:'Sora';font-weight:700;color:var(--teal);white-space:nowrap}
+
+  .qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:21px}
+  .qprog{height:6px;background:var(--line-2);border-radius:4px;overflow:hidden;margin-bottom:15px}
+  .qprog i{display:block;height:100%;background:var(--gold);transition:.4s}
+  .qopts{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+
+  /* architecture stack */
+  .layer{border-radius:11px;padding:12px 16px;margin-bottom:7px;border:1px solid var(--line);background:var(--card)}
+  .layer .lk{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dp);font-weight:700}
+  .layer .lv{font-size:.84rem;margin-top:3px}
+  .layer.dk{background:var(--ink2);border-color:var(--panel);color:#CFE4DE}
+  .layer.dk .lk{color:var(--mint)}
+  .erd{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}
+  .tbl{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:'JetBrains Mono';font-size:.71rem}
+  .tbl b{display:block;color:var(--teal-dp);font-size:.74rem}
+  .tbl span{color:var(--muted);font-size:.63rem}
+  .tbl.core{background:var(--mint-soft);border-color:var(--mint)}
+
+  /* ===== KYC WIZARD ===== */
+  .wiz{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+  .wstep{flex:1;min-width:96px;border-top:3px solid var(--line);padding-top:9px;transition:.25s}
+  .wstep.on{border-top-color:var(--gold)}
+  .wstep.ok{border-top-color:var(--ok)}
+  .wstep .wn{font-family:'JetBrains Mono';font-size:.62rem;color:var(--muted)}
+  .wstep.on .wn{color:var(--gold-dp);font-weight:600}
+  .wstep.ok .wn{color:var(--ok);font-weight:600}
+  .wstep b{display:block;font-size:.76rem;line-height:1.3;margin-top:1px}
+  .wstep.on b{color:var(--text)}
+  .wstep:not(.on):not(.ok) b{color:var(--muted);font-weight:400}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .fgrid.g1{grid-template-columns:1fr}
+  .fgrid.g3{grid-template-columns:1fr 1fr 1fr}
+  .fld{display:flex;flex-direction:column}
+  .fld label{font-size:.75rem;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .fld label .req{color:var(--bad);font-weight:700}
+  .fld label .opt{font-weight:400;color:var(--muted);font-size:.68rem}
+  .fld input,.fld select,.fld textarea{padding:9px 11px;border:1px solid var(--line);border-radius:9px;
+    font-family:'Inter';font-size:.85rem;background:var(--card);color:var(--text);outline:none;transition:.15s;width:100%}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,110,92,.12)}
+  .fld input.bad,.fld select.bad{border-color:var(--bad);background:#FDF6F4}
+  .fld input.good{border-color:var(--mint)}
+  .fld .why{font-size:.68rem;color:var(--muted);margin-top:4px;line-height:1.4}
+  .fld .err{font-size:.7rem;color:var(--bad);margin-top:4px;font-weight:500;display:none}
+  .fld .err.show{display:block}
+  .fld input[type=file]{padding:7px;font-size:.76rem;cursor:pointer}
+  .mono{font-family:'JetBrains Mono';letter-spacing:.03em}
+  .consent{display:flex;gap:10px;align-items:flex-start;background:var(--mint-soft);border:1px solid var(--mint);
+    border-radius:11px;padding:13px 15px;margin-top:13px}
+  .consent input{margin-top:3px;width:16px;height:16px;accent-color:var(--teal);flex-shrink:0;cursor:pointer}
+  .consent label{font-size:.77rem;line-height:1.5;cursor:pointer}
+  .otpbox{display:flex;gap:8px;justify-content:center;margin:16px 0}
+  .otpbox input{width:46px;height:54px;text-align:center;font-family:'JetBrains Mono';font-size:1.3rem;font-weight:600;
+    border:1.5px solid var(--line);border-radius:10px;outline:none}
+  .otpbox input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,110,92,.12)}
+  .otpbox input.filled{border-color:var(--mint);background:var(--mint-soft)}
+  .upl{border:1.5px dashed var(--line);border-radius:12px;padding:14px;transition:.2s;background:var(--card)}
+  .upl.done{border-style:solid;border-color:var(--mint);background:var(--mint-soft)}
+  .upl .uh{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:7px}
+  .upl b{font-size:.81rem}
+  .vlevels{display:flex;flex-direction:column;gap:8px}
+  .vl{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;background:var(--card);
+    border:1px solid var(--line);transition:.25s}
+  .vl.done{border-color:var(--mint);background:var(--mint-soft)}
+  .vl.pend{border-color:var(--gold);background:var(--gold-soft)}
+  .vl .vi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;
+    background:var(--line-2);flex-shrink:0}
+  .vl.done .vi{background:#CDEBDD}.vl.pend .vi{background:var(--gold)}
+  .vl b{font-size:.83rem;display:block}
+  .trustring{position:relative;width:150px;height:150px;margin:0 auto}
+  .trustring .tn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .trustring .tn .v{font-family:'Sora';font-size:2.1rem;font-weight:800;line-height:1;letter-spacing:-.04em}
+  .trustring .tn .l{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:3px}
+  .tfac{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2)}
+  .tfac .tl{flex:1;font-size:.79rem}
+  .tfac .tt{width:74px}
+  .tfac .tv{width:62px;text-align:right;font-family:'JetBrains Mono';font-size:.75rem;font-weight:600}
+  .summ{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:.81rem}
+  .summ .sk{color:var(--muted);flex-shrink:0}
+  .summ .sv{text-align:right;font-weight:500;word-break:break-word}
+
+  /* chatbot */
+  .fab{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--gold);
+    color:var(--ink);border:none;font-size:1.5rem;cursor:pointer;z-index:80;box-shadow:0 8px 26px rgba(6,46,41,.32);
+    transition:.2s;display:grid;place-items:center}
+  .fab:hover{transform:scale(1.07)}
+  .fab .dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--mint);border:2px solid #fff}
+  .chat{position:fixed;right:22px;bottom:90px;width:378px;max-width:calc(100vw - 30px);height:558px;max-height:calc(100vh - 120px);
+    background:var(--card);border-radius:18px;box-shadow:0 22px 60px rgba(4,33,29,.30);z-index:81;display:none;
+    flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+  .chat.on{display:flex;animation:pop .26s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .chat-h{background:linear-gradient(140deg,var(--ink),var(--ink2));color:#fff;padding:13px 15px;display:flex;align-items:center;gap:11px}
+  .chat-h .cav{width:35px;height:35px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-size:1rem}
+  .chat-h b{font-family:'Sora';font-size:.9rem;display:block;line-height:1.2}
+  .chat-h span{font-size:.64rem;opacity:.72}
+  .chat-h .close{margin-left:auto;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer;opacity:.7;padding:4px}
+  .chat-h .close:hover{opacity:1}
+  .chat-dis{background:var(--gold-soft);color:#7A5210;font-size:.66rem;padding:7px 13px;line-height:1.4;border-bottom:1px solid #EFD9AB}
+  .chat-b{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px;background:#FAFCFB}
+  .msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:.82rem;line-height:1.5;animation:slidein .26s ease}
+  .msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+  .msg.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .msg .src{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.67rem;color:var(--muted)}
+  .typing{display:flex;gap:4px;padding:12px 14px;align-self:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;border-bottom-left-radius:5px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bob 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+  @keyframes bob{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+  .chat-sug{padding:9px 11px 4px;display:flex;gap:6px;flex-wrap:wrap;background:#FAFCFB}
+  .chat-sug button{font-size:.69rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px 11px;
+    cursor:pointer;color:var(--text);transition:.14s;font-family:'Inter'}
+  .chat-sug button:hover{border-color:var(--teal);background:var(--mint-soft)}
+  .chat-f{display:flex;gap:8px;padding:10px 11px;border-top:1px solid var(--line);background:var(--card)}
+  .chat-f input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:'Inter';font-size:.82rem;outline:none}
+  .chat-f input:focus{border-color:var(--teal)}
+  .chat-f button{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:0 15px;cursor:pointer;font-size:1rem}
+
+  @media(max-width:1080px){.mmap{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:980px){
+    .side{display:none}
+    .g2,.g3,.g4,.g5,.g21,.g12{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .mmap{grid-template-columns:1fr 1fr}
+    .bands{grid-template-columns:1fr 1fr}
+    .wrap{padding:14px}
+    .hero{padding:23px 19px}.hero h1{font-size:1.7rem}
+    .mobnav{display:flex;gap:5px;overflow-x:auto;padding:8px 12px;background:var(--ink2);position:sticky;top:0;z-index:39}
+    .mobnav button{background:rgba(255,255,255,.1);color:#D9EBE6;border:none;border-radius:8px;padding:7px 12px;
+      font-size:.74rem;white-space:nowrap;cursor:pointer;font-family:'Inter'}
+    .mobnav button.on{background:var(--gold);color:var(--ink);font-weight:600}
+    .topbar{padding:9px 13px}
+    .chat{right:8px;bottom:82px;height:66vh}.fab{right:14px;bottom:14px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand">
+      <div class="glyph">🏛️</div>
+      <div><b>COOPERATIVE<br>FINTECH SYSTEM</b><span>One platform · One identity</span></div>
+    </div>
+    <div class="tagline">Chamas, SACCOs, businesses and government financial services — on one account, feeding one credit score.</div>
+
+    <div class="navhead">Overview</div>
+    <nav>
+      <button data-p="home" class="on"><span class="ic">🏠</span> Home</button>
+      <button data-p="modules"><span class="ic">🧩</span> System Overview</button>
+    </nav>
+    <div class="navhead">Member-facing modules</div>
+    <nav>
+      <button data-p="kyc"><span class="ic">🪪</span> Registration &amp; KYC<span class="mno">M1</span></button>
+      <button data-p="chama"><span class="ic">👥</span> Chama Digital<span class="mno">M2</span></button>
+      <button data-p="sacco"><span class="ic">🏦</span> SACCO<span class="mno">M3</span></button>
+      <button data-p="business"><span class="ic">🛒</span> Business<span class="mno">M4</span></button>
+      <button data-p="gov"><span class="ic">🎯</span> Government Services<span class="mno">M5</span></button>
+    </nav>
+    <div class="navhead">Financial core</div>
+    <nav>
+      <button data-p="score"><span class="ic">📈</span> Credit Score<span class="mno">M6</span></button>
+      <button data-p="loans"><span class="ic">💰</span> Loan Management<span class="mno">M7</span></button>
+      <button data-p="ledger"><span class="ic">📒</span> Savings &amp; Ledger<span class="mno">M8</span></button>
+    </nav>
+    <div class="navhead">System &amp; business case</div>
+    <nav>
+      <button data-p="arch"><span class="ic">🗄️</span> Architecture &amp; Data</button>
+      <button data-p="market"><span class="ic">🌍</span> Market Research</button>
+      <button data-p="admin"><span class="ic">🛡️</span> Admin, Trust &amp; Security<span class="mno">M10</span></button>
+    </nav>
+
+    <button class="cta-side" data-act="go" data-arg="ledger">⚡ POST A TRANSACTION<small>Watch the ledger balance live</small></button>
+    <div class="side-note">All records are fictional demonstration data. No live payment, government or identity integration is connected.</div>
+  </aside>
+
+  <div class="main">
+    <div class="mobnav" id="mobnav">
+      <button data-p="home" class="on">Home</button>
+      <button data-p="modules">Modules</button>
+      <button data-p="kyc">Register</button>
+      <button data-p="chama">Chama</button>
+      <button data-p="sacco">SACCO</button>
+      <button data-p="business">Business</button>
+      <button data-p="gov">Gov funds</button>
+      <button data-p="score">Score</button>
+      <button data-p="loans">Loans</button>
+      <button data-p="ledger">Ledger</button>
+      <button data-p="arch">Architecture</button>
+      <button data-p="market">Market</button>
+      <button data-p="admin">Admin</button>
+    </div>
+
+    <div class="topbar">
+      <div class="who">
+        <div class="av" id="av">AW</div>
+        <div>
+          <div style="font-weight:600;font-size:.89rem" id="whoName">Amina Wanjiku</div>
+          <div class="muted" style="font-size:.7rem" id="whoRole">Chama member · SACCO member · Business owner · Nakuru</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="seg" id="roleSeg">
+          <button class="on" data-r="member">Member</button>
+          <button data-r="official">Chama official</button>
+          <button data-r="sacco">SACCO officer</button>
+          <button data-r="business">Business owner</button>
+          <button data-r="admin">Administrator</button>
+        </div>
+        <span class="demo-flag">Demonstration data</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <section class="page on" id="p-home">
+        <div class="hero">
+          <div class="eyebrow" style="color:var(--gold)">Software project proposal · Kenya</div>
+          <h1>One account. <em>Four financial worlds.</em></h1>
+          <p class="sub">Chamas, SACCOs, small businesses and government financial services are how most Kenyans actually
+            save and borrow — but they sit in four separate systems that never speak to each other. The Cooperative FinTech
+            System puts them behind one verified identity, one transaction ledger and one credit score.</p>
+          <div class="cta">
+            <button class="btn btn-g btn-lg" data-act="go" data-arg="modules">🧩 See the ten modules</button>
+            <button class="btn btn-m btn-lg" data-act="go" data-arg="score">📈 Build a credit score</button>
+            <button class="btn btn-o btn-lg" style="border-color:rgba(255,255,255,.3);color:#CFE4DE" data-act="go" data-arg="market">🌍 Market research</button>
+          </div>
+          <div class="trust">
+            <span>✓ One verified identity</span>
+            <span>✓ Shared transaction ledger</span>
+            <span>✓ Behaviour-based credit score</span>
+            <span>✓ Role-based access</span>
+            <span>✓ Offline &amp; USSD ready</span>
+          </div>
+        </div>
+
+        <h3 class="sec-title">The four worlds one member lives in</h3>
+        <div class="grid g4">
+          <div class="world">
+            <div class="wem">👥</div><h4>Chama Digital</h4>
+            <p class="tiny">Contribute monthly, see the group's real balance, request a group loan, and settle disputes with
+              a record instead of an argument.</p>
+            <button class="btn btn-o" style="margin-top:11px;padding:7px 13px;font-size:.75rem" data-act="go" data-arg="chama">Open module 2 →</button>
+          </div>
+          <div class="world">
+            <div class="wem">🏦</div><h4>SACCO</h4>
+            <p class="tiny">Share capital, fixed deposits with maturity dates, guarantor-backed loans and regulator-ready
+              statements generated automatically.</p>
+            <button class="btn btn-o" style="margin-top:11px;padding:7px 13px;font-size:.75rem" data-act="go" data-arg="sacco">Open module 3 →</button>
+          </div>
+          <div class="world">
+            <div class="wem">🛒</div><h4>Business</h4>
+            <p class="tiny">Free digital visibility for products and services, plus recorded income that raises the credit
+              score and unlocks working capital.</p>
+            <button class="btn btn-o" style="margin-top:11px;padding:7px 13px;font-size:.75rem" data-act="go" data-arg="business">Open module 4 →</button>
+          </div>
+          <div class="world">
+            <div class="wem">🎯</div><h4>Government services</h4>
+            <p class="tiny">Hustler, Nyota, Uwezo, Youth, Women and AGPO — eligibility checked, documents prepared, status
+              tracked, applications made on the official portal.</p>
+            <button class="btn btn-o" style="margin-top:11px;padding:7px 13px;font-size:.75rem" data-act="go" data-arg="gov">Open module 5 →</button>
+          </div>
+        </div>
+
+        <div class="card dark" style="margin-top:15px">
+          <p style="font-size:1rem;line-height:1.65">One person is often all four at once — a chama member, a SACCO saver
+            and a shopkeeper. Today each of those produces a separate, unusable record.
+            <b style="color:var(--gold)">Here, every one of them feeds the same credit score.</b></p>
+        </div>
+
+        <h3 class="sec-title">Six problems this exists to solve</h3>
+        <div class="grid g3">
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">📓 Manual records</h4><p class="tiny">Paper books get lost, altered or disputed.</p></div>
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">🚫 No credit history</h4><p class="tiny">Faithful savers cannot prove creditworthiness.</p></div>
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">⏳ Slow loans</h4><p class="tiny">Approvals take weeks of meetings and paperwork.</p></div>
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">💸 Missed funds</h4><p class="tiny">Low awareness of government programmes.</p></div>
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">🏪 Invisible business</h4><p class="tiny">No affordable digital marketing channel.</p></div>
+          <div class="card tint"><h4 style="font-size:.95rem;margin-bottom:5px">🔒 Exclusion</h4><p class="tiny">No payslip means automatic rejection.</p></div>
+        </div>
+
+        <div class="grid g4" style="margin-top:15px">
+          <div class="card stat"><div class="n g">300,000</div><div class="l">Chamas operating in Kenya</div><div class="d neu">≈ KSh 300B in assets</div></div>
+          <div class="card stat"><div class="n">1 in 3</div><div class="l">Adults belong to a chama</div><div class="d up">the base of the economy</div></div>
+          <div class="card stat"><div class="n g">7.4M</div><div class="l">Micro, small &amp; medium enterprises</div><div class="d neu">≈40% of GDP</div></div>
+          <div class="card stat"><div class="n">84.8%</div><div class="l">Adults with formal financial access</div><div class="d dn">yet still no usable record</div></div>
+        </div>
+
+        <div class="note"><b>What this prototype demonstrates.</b> Working end-to-end journeys across the Chama, Business,
+          Government Services, Credit Score, Loan and Savings modules, all seeded with fictional demonstration data. No
+          mobile-money, government or identity-verification integration is live. The Trust page lists exactly what is and is
+          not real.</div>
+      </section>
+
+      <!-- ================= SYSTEM OVERVIEW ================= -->
+      <section class="page" id="p-modules">
+        <div class="eyebrow">System overview</div>
+        <h1 class="ph1">Ten integrated modules, one database</h1>
+        <p class="lead">Modules share a single database and one notification service. A contribution recorded in the Chama
+          module immediately moves the credit score, which immediately changes what the Loan module will offer. Tap any
+          module that is live in this prototype.</p>
+
+        <div class="mmap" id="modMap"></div>
+
+        <h3 class="sec-title">Who uses the platform</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>User type</th><th>What they do</th><th>Primary modules</th></tr></thead>
+            <tbody id="userTypes"></tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:9px">Role-based access control means each user type sees only the screens and data
+          relevant to them — and one person can legitimately hold several roles at once.</p>
+
+        <h3 class="sec-title">How a member joins — under ten minutes</h3>
+        <div class="card">
+          <div id="joinSteps"></div>
+        </div>
+
+        <h3 class="sec-title">Objectives this system must meet</h3>
+        <div class="grid g2">
+          <div class="card">
+            <div class="tiny" style="line-height:2.1">
+              ✅ Create accounts and log in securely<br>
+              ✅ Save money with a full transaction history<br>
+              ✅ Apply for and repay loans<br>
+              ✅ Calculate a credit score from real financial behaviour
+            </div>
+          </div>
+          <div class="card">
+            <div class="tiny" style="line-height:2.1">
+              ✅ Connect users to government financial programmes<br>
+              ✅ Help individual businesses market products and services<br>
+              ✅ Improve financial inclusion for the unbanked<br>
+              ✅ Give members, officials and regulators the same numbers
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= REGISTRATION & KYC ================= -->
+      <section class="page" id="p-kyc">
+        <div class="modtag"><i>MODULE 01</i> · REGISTRATION &amp; KYC</div>
+        <h1 class="ph1">Become a verified member</h1>
+        <p class="lead">Identity verification must be complete before a member can join a chama or SACCO, apply for a loan,
+          or access financial services. Six steps, roughly eight minutes, and you can leave and come back — nothing is lost.</p>
+
+        <div class="wiz" id="wiz"></div>
+
+        <div class="grid g21">
+          <div>
+            <div class="card" id="kycCard"></div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px" id="kycNav"></div>
+          </div>
+          <div>
+            <div class="card">
+              <h4 style="font-size:.95rem;margin-bottom:10px">Verification progress</h4>
+              <div class="vlevels" id="vLevels"></div>
+              <div class="kbar" style="margin-top:13px"><i id="kycBar" style="width:0%"></i></div>
+              <p class="tiny" style="margin-top:6px"><b id="kycPct">0%</b> of the profile complete</p>
+            </div>
+
+            <div class="card gold" style="margin-top:13px">
+              <h4 style="font-size:.9rem;margin-bottom:7px">🔒 Why we ask for each field</h4>
+              <p class="tiny">Every field on this form carries a stated purpose and a consent record. Nothing is collected
+                "just in case". If a field is not required for the service you are using, it is not asked for at that stage.</p>
+            </div>
+
+            <div class="card" style="margin-top:13px">
+              <h4 style="font-size:.9rem;margin-bottom:7px">Saved as you go</h4>
+              <p class="tiny">Each completed step is saved to your device before it is sent. On a weak connection you can
+                close the app and resume where you left off — a dropped signal never costs you a form.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="note" id="kycDisclaimer"><b>No government verification is connected.</b> This prototype does not check
+          your National ID or KRA PIN against any government register, and no authorised identity-verification provider has
+          been configured. Verification statuses shown here are simulated. Documents you select are read in your browser only
+          — nothing is uploaded anywhere.</div>
+      </section>
+
+      <!-- ================= CHAMA MODULE ================= -->
+      <section class="page" id="p-chama">
+        <div class="modtag"><i>MODULE 02</i> · CHAMA DIGITAL</div>
+        <h1 class="ph1">Tumaini Growth Chama</h1>
+        <p class="lead">Digitising the savings group. Formed March 2019 · Nakuru County, Nakuru East, Biashara Ward ·
+          12 active members · Monthly contribution KSh 2,500 · <span class="pill b-good">Group verified</span></p>
+
+        <div class="grid g4">
+          <div class="card stat"><div class="n">KSh 486,500</div><div class="l">Group savings balance</div><div class="d up">+KSh 27,500 this month</div></div>
+          <div class="card stat"><div class="n g">KSh 121,000</div><div class="l">Out on loan</div><div class="d neu">3 active loans</div></div>
+          <div class="card stat"><div class="n">91.7%</div><div class="l">Contribution completion</div><div class="d dn">1 member in arrears</div></div>
+          <div class="card stat"><div class="n g">KSh 45,000</div><div class="l">Restricted welfare fund</div><div class="d neu">not lendable</div></div>
+        </div>
+
+        <div class="grid g21" style="margin-top:15px">
+          <div class="card">
+            <h4 style="margin-bottom:4px">Six months of contributions</h4>
+            <p class="tiny" style="margin-bottom:13px">Expected versus received, in KSh thousands. March and August each
+              show one missed contribution.</p>
+            <div id="contribChart"></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:11px">Next up</h4>
+            <div class="framework"><b>Monthly meeting</b><div class="tiny">Saturday 9 Aug, 3:00 PM · Biashara Social Hall</div></div>
+            <div class="framework"><b>Vote closes in 2 days</b><div class="tiny">Raise the emergency fund ceiling to KSh 60,000 · 7 of 12 voted</div></div>
+            <div class="framework"><b>Loan awaiting review</b><div class="tiny">LN-2026-0042 · Grace Njeri · KSh 45,000</div></div>
+            <button class="btn btn-p" style="width:100%;margin-top:5px" data-act="go" data-arg="loans">Open module 7 →</button>
+          </div>
+        </div>
+
+        <h3 class="sec-title">What the module does</h3>
+        <div class="grid g3">
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Join or create</h4><p class="tiny">Register a chama or join an existing group with an invitation code. Officials and roles assigned with granular permissions.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Contribute</h4><p class="tiny">Monthly contributions produce an instant digital receipt and a balanced ledger entry — never a silently updated balance.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Borrow and repay</h4><p class="tiny">Member applications route through an official approval workflow, with repayment tracking, an arrears list and reports.</p></div>
+        </div>
+
+        <h3 class="sec-title">Member directory</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Member</th><th>Role</th><th>Joined</th><th>Contributions</th><th>Attendance</th><th>Active loan</th><th>Status</th></tr></thead>
+            <tbody id="memberRows"></tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:9px">Transparency is the point: every member sees the same numbers, which is what
+          prevents the disputes that break groups apart.</p>
+      </section>
+
+      <!-- ================= SACCO MODULE ================= -->
+      <section class="page" id="p-sacco">
+        <div class="modtag"><i>MODULE 03</i> · SACCO</div>
+        <h1 class="ph1">Fanaka SACCO Society Ltd</h1>
+        <p class="lead">Regulated savings and credit. Registration CS/12847 · 41,200 members · Nakuru, Nairobi and Eldoret
+          branches · <span class="pill b-good">Registration verified</span></p>
+
+        <div class="grid g4">
+          <div class="card stat"><div class="n">41,200</div><div class="l">Registered members</div><div class="d up">+1,340 this year</div></div>
+          <div class="card stat"><div class="n g">KSh 1.84B</div><div class="l">Total deposits</div><div class="d up">+11.2% year on year</div></div>
+          <div class="card stat"><div class="n">KSh 1.21B</div><div class="l">Loan portfolio</div><div class="d neu">66% of deposits</div></div>
+          <div class="card stat"><div class="n g">4.8%</div><div class="l">Portfolio at risk, 30 days</div><div class="d up">below 5% threshold</div></div>
+        </div>
+
+        <div class="grid g2" style="margin-top:15px">
+          <div class="card">
+            <h4 style="margin-bottom:11px">Amina's SACCO position</h4>
+            <div class="card" style="padding:6px 10px;overflow-x:auto;border:none">
+              <table>
+                <tbody>
+                  <tr><td><b>Share capital</b></td><td style="text-align:right;font-family:'JetBrains Mono'">KSh 20,000</td></tr>
+                  <tr><td><b>Ordinary savings</b></td><td style="text-align:right;font-family:'JetBrains Mono'">KSh 148,600</td></tr>
+                  <tr><td><b>Fixed deposit</b> <span class="tiny">matures 12 Nov 2026 · 9.5% p.a.</span></td><td style="text-align:right;font-family:'JetBrains Mono'">KSh 100,000</td></tr>
+                  <tr><td><b>Interest earned this year</b></td><td style="text-align:right;font-family:'JetBrains Mono';color:var(--ok)">KSh 12,340</td></tr>
+                  <tr><td><b>Loan outstanding</b></td><td style="text-align:right;font-family:'JetBrains Mono'">—</td></tr>
+                  <tr><td><b>Borrowing capacity</b> <span class="tiny">3× deposits</span></td><td style="text-align:right;font-family:'JetBrains Mono';font-weight:700">KSh 445,800</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-o" style="width:100%;margin-top:11px" data-act="statement">📄 Generate member statement</button>
+            <div id="stmtMsg"></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:11px">What the module does</h4>
+            <div class="framework"><b>Registration and governance</b><div class="tiny">SACCO registered with officials, registration number and constitution on file.</div></div>
+            <div class="framework"><b>Share capital and savings</b><div class="tiny">Member share records, ordinary savings accounts and fixed deposits with maturity dates.</div></div>
+            <div class="framework"><b>Guarantor-backed lending</b><div class="tiny">Applications carry guarantors and route to committee approval above configurable limits.</div></div>
+            <div class="framework"><b>Automatic interest</b><div class="tiny">Interest calculated on both savings and loans, posted to the ledger like any other transaction.</div></div>
+            <div class="framework" style="margin-bottom:0"><b>Regulator-ready reports</b><div class="tiny">Member statements and financial reports generated on demand rather than assembled by hand.</div></div>
+          </div>
+        </div>
+
+        <div class="note"><b>Why SACCOs matter to this system.</b> A SACCO is where a successful chama often ends up — Kenyan
+          law lets a group that reaches a certain size apply to become a savings and credit cooperative. Building both modules
+          on one ledger means a group can grow into a SACCO without abandoning its history, which is exactly what happens
+          today when records live in a notebook.</div>
+
+        <h3 class="sec-title">Loan products</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Product</th><th>Limit</th><th>Rate</th><th>Term</th><th>Guarantors</th><th>Approval</th></tr></thead>
+            <tbody id="saccoProducts"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= BUSINESS MODULE ================= -->
+      <section class="page" id="p-business">
+        <div class="modtag"><i>MODULE 04</i> · INDIVIDUAL BUSINESS</div>
+        <h1 class="ph1">Visibility plus working capital</h1>
+        <p class="lead">Mwangaza Eco Foods · Food processing · Nakuru · Registered 2021 · 4 employees ·
+          <span class="pill b-good">Permit verified</span> — a business profile, a marketplace listing, and recorded income
+          that feeds the credit score.</p>
+
+        <div class="grid g4">
+          <div class="card stat"><div class="n">KSh 428,000</div><div class="l">Revenue, last 6 months</div><div class="d up">+18% vs prior period</div></div>
+          <div class="card stat"><div class="n g">KSh 311,500</div><div class="l">Expenses, last 6 months</div><div class="d neu">27% margin</div></div>
+          <div class="card stat"><div class="n">1,847</div><div class="l">Listing views this month</div><div class="d up">+340 vs last month</div></div>
+          <div class="card stat"><div class="n g">62</div><div class="l">Customer inquiries</div><div class="d up">14 awaiting reply</div></div>
+        </div>
+
+        <h3 class="sec-title">Marketplace — browse by category</h3>
+        <div class="cats" id="cats"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 11px;flex-wrap:wrap;gap:10px">
+          <h3 style="font-size:1.06rem" id="sokoCount">All listings</h3>
+          <div class="tiny">Sorted by verification level, then distance from Nakuru</div>
+        </div>
+        <div class="grid g2" id="listings"></div>
+
+        <h3 class="sec-title">The double benefit</h3>
+        <div class="grid g2">
+          <div class="card dark">
+            <h4 style="margin-bottom:6px;color:var(--gold)">Free digital visibility</h4>
+            <p class="tiny" style="color:#CFE4DE">A small business that cannot afford advertising gets a searchable profile
+              with products, prices, photos, location and opening hours. Inquiries arrive in the app and are answered in the
+              app, so the whole exchange is recorded.</p>
+          </div>
+          <div class="card dark">
+            <h4 style="margin-bottom:6px;color:var(--gold)">Recorded income raises the score</h4>
+            <p class="tiny" style="color:#CFE4DE">Every sale recorded through the platform becomes evidence of income
+              consistency and business performance — two of the seven credit score factors, worth 25% between them. Visibility
+              earns revenue; recording it earns credit.</p>
+          </div>
+        </div>
+        <div class="note"><b>Marketplace disclaimer.</b> This module provides discovery and communication only. There is no
+          checkout, escrow or payment processing in this prototype. The system verifies business registration and permits,
+          not product quality — buyers should verify goods, services and terms independently.</div>
+      </section>
+
+      <!-- ================= GOVERNMENT ================= -->
+      <section class="page" id="p-gov">
+        <div class="modtag"><i>MODULE 05</i> · GOVERNMENT SERVICES</div>
+        <h1 class="ph1">Public funds within reach</h1>
+        <p class="lead">View funds → check eligibility → apply via the official portal → track status → get notified.
+          The system creates awareness, checks eligibility and prepares documents. It does not disburse public money.</p>
+
+        <div class="grid g21">
+          <div>
+            <div class="qbox">
+              <div class="qprog"><i id="qProg" style="width:0%"></i></div>
+              <div id="qArea"></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h4 style="margin-bottom:10px;font-size:.98rem">Programmes tracked</h4>
+              <div id="progList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note"><b>Informational only.</b> The Cooperative FinTech System is not a government portal, is not
+          endorsed by any agency, and does not submit applications on anyone's behalf. It provides information, eligibility
+          guidance, document preparation, official-portal links and status tracking. Eligibility results never guarantee
+          approval — the awarding institution decides.</div>
+
+        <h3 class="sec-title">Application readiness — Mwangaza Eco Foods</h3>
+        <div class="grid g2">
+          <div class="card"><div id="checklist"></div></div>
+          <div class="card tint">
+            <h4 style="margin-bottom:8px">Why readiness beats discovery</h4>
+            <p class="muted">Most applications fail on paperwork, not on merit. The module keeps a document vault, sets
+              reminders against real deadlines, and names what is still missing in plain language — so a business applies
+              once, properly, instead of three times badly.</p>
+            <div class="kbar" style="margin-top:13px"><i style="width:62%;background:var(--gold)"></i></div>
+            <p class="tiny" style="margin-top:6px"><b>62%</b> ready · 3 documents outstanding</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CREDIT SCORE ================= -->
+      <section class="page" id="p-score">
+        <div class="modtag"><i>MODULE 06</i> · CREDIT SCORE CALCULATOR</div>
+        <h1 class="ph1">Turning behaviour into a trusted number</h1>
+        <p class="lead">Seven weighted factors, drawn from activity across every module — chama contributions, SACCO savings,
+          business performance and repayment history all feed one score. Move a slider to see it change, and see exactly which
+          factor moved it.</p>
+
+        <div class="grid g21">
+          <div><div id="indicators"></div></div>
+          <div>
+            <div class="card" style="text-align:center">
+              <div class="ring-wrap">
+                <svg width="180" height="180" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="72" fill="none" stroke="#EDF3F1" stroke-width="15"/>
+                  <circle id="scoreArc" cx="90" cy="90" r="72" fill="none" stroke="#0E6E5C" stroke-width="15"
+                    stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="120"
+                    transform="rotate(-90 90 90)" style="transition:.5s"/>
+                </svg>
+                <div class="ring-num">
+                  <div class="v" id="scoreNum">720</div>
+                  <div class="o">of 1000</div>
+                  <div class="l" id="scoreLevel">Good</div>
+                </div>
+              </div>
+              <div id="scoreVerdict" style="margin-top:8px"></div>
+              <div class="bands" id="bands"></div>
+              <div class="tiny" style="margin-top:12px;text-align:left" id="scoreAdvice"></div>
+            </div>
+
+            <div class="card" style="margin-top:13px">
+              <h4 style="font-size:.92rem;margin-bottom:8px">Where each factor comes from</h4>
+              <div class="tiny" style="line-height:1.85">
+                Repayment and existing loans → <b>Module 7</b><br>
+                Savings history → <b>Module 8</b><br>
+                Chama contributions → <b>Module 2</b><br>
+                SACCO savings → <b>Module 3</b><br>
+                Business performance and income → <b>Module 4</b>
+              </div>
+              <p class="tiny" style="margin-top:9px">This is the point of one shared database: a member who is thin-file in
+                one world is rarely thin-file across all four.</p>
+            </div>
+
+            <div class="card" style="margin-top:13px">
+              <h4 style="font-size:.92rem;margin-bottom:8px">Disagree with this?</h4>
+              <p class="tiny">If a factor rests on a record you believe is wrong, raise it. An authorised officer checks the
+                source record and the score is recalculated with a note in its history.</p>
+              <button class="btn btn-o" style="width:100%;margin-top:10px" data-act="dispute">⚑ Dispute a factor</button>
+              <div id="disputeMsg"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note"><b>This is an internal platform score, not a bureau score.</b> It is calculated only from activity
+          recorded inside the Cooperative FinTech System. It is not a CRB score, is not shared with credit reference bureaus
+          unless the member explicitly consents, and does not guarantee that any lender will approve a loan. It never uses
+          protected or irrelevant personal attributes, and a member with little history is marked as insufficient data rather
+          than scored as poor.</div>
+      </section>
+
+      <!-- ================= LOANS ================= -->
+      <section class="page" id="p-loans">
+        <div class="modtag"><i>MODULE 07</i> · LOAN MANAGEMENT</div>
+        <h1 class="ph1">From application to full repayment</h1>
+        <p class="lead">LN-2026-0042 · Grace Njeri · KSh 45,000 for stock purchase. Small loans are auto-approved against the
+          credit score; larger loans go to a committee. Step through the workflow and watch the audit trail build.</p>
+
+        <div class="steps" id="loanSteps">
+          <div class="step" data-k="apply"><div class="ring">📝</div><b>Apply</b><div class="role">Member</div></div>
+          <div class="step" data-k="check"><div class="ring">📈</div><b>Score check</b><div class="role">System</div></div>
+          <div class="step" data-k="decide"><div class="ring">⚖️</div><b>Decide</b><div class="role">Committee</div></div>
+          <div class="step" data-k="disburse"><div class="ring">💸</div><b>Disburse</b><div class="role">Treasurer</div></div>
+          <div class="step" data-k="repay"><div class="ring">✅</div><b>Repay</b><div class="role">Member</div></div>
+        </div>
+
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px">
+          <button class="btn btn-p" id="loanBtn" data-act="runLoan">▶ Run the loan decision</button>
+          <button class="btn btn-o" data-act="resetLoan">Reset</button>
+        </div>
+
+        <div class="grid g21">
+          <div><div class="console" id="loanConsole" style="min-height:270px"><span class="t">// Loan workflow ready. Press Run.</span></div></div>
+          <div>
+            <div class="card">
+              <h4 style="margin-bottom:9px;font-size:.98rem">Applicant record</h4>
+              <div class="tiny" style="line-height:1.9">
+                <b>Grace Njeri</b> · Member since Jun 2020<br>
+                Credit score <b>742 — Good</b><br>
+                Chama contributions <b>68 of 70 months</b><br>
+                SACCO savings <b>KSh 96,400</b><br>
+                Previous loans <b>2, both repaid on time</b><br>
+                Guarantors <b>2 members, both clear</b>
+              </div>
+              <div class="kbar" style="margin-top:11px"><i style="width:74%"></i></div>
+              <p class="tiny" style="margin-top:5px">742 of 1000 · above this product's committee threshold of 650</p>
+            </div>
+            <div class="card gold" style="margin-top:13px">
+              <h4 style="font-size:.92rem;margin-bottom:8px">Terms shown before acceptance</h4>
+              <div class="tiny" style="line-height:1.85">
+                Principal <b>KSh 45,000</b><br>
+                Service fee <b>1% one-off (KSh 450)</b><br>
+                Interest <b>1.5% per month, reducing balance</b><br>
+                Term <b>6 months</b><br>
+                Total repayable <b>KSh 47,812</b><br>
+                First instalment <b>1 Sep 2026</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Approval rules</h3>
+        <div class="grid g3">
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Auto-approved</h4><p class="tiny">Under KSh 10,000 with a score above 650 and no arrears. Decision in seconds, fully logged, reversible on appeal.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Committee review</h4><p class="tiny">Above KSh 10,000, or any amount with a score below 650. A written reason is mandatory for every decision.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">Never auto-declined</h4><p class="tiny">Thin data routes to a human, not to a rejection. A member with no history is not the same as a member with bad history.</p></div>
+        </div>
+
+        <div class="note"><b>Loan disclaimer.</b> Chama and SACCO loans are funded from members' own pooled savings.
+          Availability, terms, approval and disbursement are determined by the relevant chama or SACCO. The Cooperative FinTech
+          System is not a lender and does not originate credit unless an authorised licensed partner has been explicitly
+          configured.</div>
+
+        <h3 class="sec-title">Loan portfolio</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Reference</th><th>Member</th><th>Source</th><th>Purpose</th><th>Principal</th><th>Outstanding</th><th>Status</th></tr></thead>
+            <tbody id="loanRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= LEDGER ================= -->
+      <section class="page" id="p-ledger">
+        <div class="modtag"><i>MODULE 08</i> · SAVINGS &amp; TRANSACTIONS</div>
+        <h1 class="ph1">Every movement of money is a transaction</h1>
+        <p class="lead">No transaction may be lost, and no balance may change without a matching pair of entries. Post a
+          contribution and watch the system write both sides. Force them apart and watch the write be refused.</p>
+
+        <div class="grid g12">
+          <div class="card">
+            <h4 style="margin-bottom:11px">Record a transaction</h4>
+            <label class="tiny" style="display:block;margin-bottom:4px">Member</label>
+            <select id="ctbMember" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-family:Inter;font-size:.84rem;margin-bottom:10px"></select>
+
+            <label class="tiny" style="display:block;margin-bottom:4px">Source module</label>
+            <select id="ctbSrc" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-family:Inter;font-size:.84rem;margin-bottom:10px">
+              <option value="M2|Chama Digital">Module 2 · Chama Digital</option>
+              <option value="M3|SACCO">Module 3 · SACCO</option>
+              <option value="M4|Business">Module 4 · Business</option>
+            </select>
+
+            <label class="tiny" style="display:block;margin-bottom:4px">Category</label>
+            <select id="ctbType" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-family:Inter;font-size:.84rem;margin-bottom:10px">
+              <option value="mon|3010 · Member Contributions">Monthly contribution</option>
+              <option value="wel|3020 · Welfare Fund">Welfare contribution</option>
+              <option value="sav|3050 · Ordinary Savings">SACCO savings deposit</option>
+              <option value="shr|3060 · Share Capital">Share capital</option>
+              <option value="biz|4020 · Business Income">Business income</option>
+              <option value="pen|4010 · Penalties Income">Late penalty</option>
+            </select>
+
+            <label class="tiny" style="display:block;margin-bottom:4px">Amount received (KSh)</label>
+            <input id="ctbAmt" type="number" value="2500" min="0" step="50"
+              style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-family:'JetBrains Mono';font-size:.88rem;margin-bottom:10px">
+
+            <label class="tiny" style="display:block;margin-bottom:4px">Amount credited (KSh)</label>
+            <input id="ctbCr" type="number" value="2500" min="0" step="50"
+              style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-family:'JetBrains Mono';font-size:.88rem;margin-bottom:6px">
+            <p class="tiny" style="margin-bottom:12px">Set these to different numbers to see the ledger refuse an unbalanced
+              write. In production they are never entered separately — the split is derived.</p>
+
+            <button class="btn btn-p" style="width:100%" data-act="postEntry">Post transaction</button>
+            <button class="btn btn-o" style="width:100%;margin-top:7px" data-act="reverseLast">Reverse the last entry</button>
+          </div>
+
+          <div>
+            <div class="je" id="jeCard">
+              <div class="je-head">
+                <div>
+                  <div class="tiny" style="letter-spacing:.14em;text-transform:uppercase;font-family:Inter">Transaction</div>
+                  <div class="je-id" id="jeId">TXN-2026-00418</div>
+                </div>
+                <span class="pill b-good" id="jeStatus">Posted</span>
+              </div>
+              <div class="tiny" id="jeDesc" style="font-family:Inter">Monthly contribution · Amina Wanjiku · Module 2 · Chama Digital</div>
+              <div id="jeLines"></div>
+              <div class="je-check" id="jeCheck">
+                <span style="font-family:Inter" class="tiny">Balance check</span>
+                <b id="jeBal">✓ Debits = Credits</b>
+              </div>
+              <div class="tiny" id="jeAudit" style="font-family:Inter;margin-top:9px">
+                Approved by Treasurer (J. Mutiso) · Countersigned by Chairperson (P. Odhiambo) · 14 Mar 2026, 09:41
+              </div>
+            </div>
+
+            <div style="margin-top:13px">
+              <div class="tiny" style="margin-bottom:6px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">Posting log</div>
+              <div class="console" id="ledgerConsole"><span class="t">// Ledger ready. Post a transaction to see balanced entries written.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Four rules that make this auditable</h3>
+        <div class="grid g4">
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">⚖️ Double entry, enforced</h4><p class="tiny">Every transaction posts balanced entries. An unbalanced write is rejected, not reconciled later. Money is stored in cents, never floating point.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">↩️ Reversal, never deletion</h4><p class="tiny">Corrections create a new entry citing a reason. The original survives so the audit trail stays complete.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">✍️ Maker-checker</h4><p class="tiny">Configurable thresholds stop one officer approving and disbursing the same funds. Both names are recorded.</p></div>
+          <div class="card"><h4 style="font-size:.92rem;margin-bottom:5px">🔑 Unique reference</h4><p class="tiny">Every transaction carries a unique reference and an idempotency key, so a retried request can never double-post.</p></div>
+        </div>
+
+        <h3 class="sec-title">Recent transactions — all modules</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Reference</th><th>Date</th><th>Module</th><th>Description</th><th>Debit</th><th>Credit</th><th>Amount</th><th>State</th></tr></thead>
+            <tbody id="txRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= ARCHITECTURE ================= -->
+      <section class="page" id="p-arch">
+        <div class="eyebrow">Technical design</div>
+        <h1 class="ph1">Architecture and data model</h1>
+        <p class="lead">Layered and cloud-hosted. Separating authentication from business logic keeps the system secure and
+          lets each layer scale horizontally. The database and external integrations sit behind the business logic layer,
+          never exposed to the client.</p>
+
+        <div class="grid g21">
+          <div>
+            <div class="layer dk"><div class="lk">Users</div><div class="lv">Chama member · SACCO member · Business owner · Government applicant · Administrator</div></div>
+            <div class="layer"><div class="lk">Web / mobile application</div><div class="lv">React web portal · Flutter mobile app (Android and iOS)</div></div>
+            <div class="layer"><div class="lk">Backend API</div><div class="lv">Node.js (Express) or Laravel — HTTPS / REST, versioned endpoints</div></div>
+            <div class="layer"><div class="lk">Authentication</div><div class="lv">JWT · OAuth 2.0 · OTP verification · Role-based access control</div></div>
+            <div class="layer"><div class="lk">Business logic</div><div class="lv">Chama · SACCO · Business · Government Services · Loans · Savings · Credit Score · Notifications</div></div>
+            <div class="layer"><div class="lk">Data</div><div class="lv">PostgreSQL or MySQL · Redis cache · File store for documents and images</div></div>
+            <div class="layer dk"><div class="lk">External integrations</div><div class="lv">Government portals · Mobile money · SMS gateway · Email — all behind provider interfaces with mock adapters</div></div>
+          </div>
+          <div>
+            <div class="card">
+              <h4 style="font-size:.96rem;margin-bottom:10px">Why these choices</h4>
+              <div class="tiny" style="line-height:1.75">
+                <b>React and Flutter</b> — one codebase reaches Android, iOS and the web, which matters when officials use
+                a laptop and members use a phone.<br><br>
+                <b>PostgreSQL</b> — transactional safety. The ledger depends on writes that either fully succeed or fully
+                fail, and this is not the place to compromise.<br><br>
+                <b>Redis</b> — caches the credit score and dashboard aggregates so a slow connection still loads.<br><br>
+                <b>AWS or Azure</b> — managed backups, and the ability to host data in-region as regulation tightens.
+              </div>
+            </div>
+            <div class="card gold" style="margin-top:13px">
+              <h4 style="font-size:.92rem;margin-bottom:7px">The one non-negotiable</h4>
+              <p class="tiny">Financial writes happen server-side, inside a transaction, or they do not happen. The client
+                never writes to the transactions or loans tables directly — no matter how convenient it would be.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Database — 13 core tables</h3>
+        <div class="erd" id="erd"></div>
+        <p class="tiny" style="margin-top:11px">Each table has a primary key; child tables reference parents through foreign
+          keys — for example <b>LOANS.user_id → USERS.user_id</b>. TRANSACTIONS and PAYMENTS together give a complete audit
+          trail for every shilling.</p>
+
+        <h3 class="sec-title">Key relationships</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Relationship</th><th>Cardinality</th><th>What it means in practice</th></tr></thead>
+            <tbody id="relRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= MARKET ================= -->
+      <section class="page" id="p-market">
+        <div class="eyebrow">Market research</div>
+        <h1 class="ph1">TAM · SAM · SOM</h1>
+        <p class="lead">Large base, focused entry. TAM is drawn from published estimates. SAM and SOM are our own model —
+          every assumption is stated so it can be challenged rather than taken on trust.</p>
+
+        <div class="funnel">
+          <div class="fbar tam" data-act="showTier" data-arg="tam">
+            <div class="k">TAM · TOTAL ADDRESSABLE MARKET</div>
+            <div class="v">300,000 chamas · KSh 300B in assets · 7.4M MSMEs</div>
+            <div class="d">The full cooperative and informal finance economy: investment chamas, welfare groups, women's and
+              youth groups, registered SACCOs, cooperatives, CBOs and unlicensed enterprises.</div>
+          </div>
+          <div class="fbar sam" data-act="showTier" data-arg="sam">
+            <div class="k">SAM · SERVICEABLE AVAILABLE MARKET</div>
+            <div class="v">~90,000 groups · ~1.98M members</div>
+            <div class="d">Groups and SACCOs in high-adoption counties whose officials use smartphones, already transact by
+              mobile money, and have a concrete reason to formalise.</div>
+          </div>
+          <div class="fbar som" data-act="showTier" data-arg="som">
+            <div class="k">SOM · SERVICEABLE OBTAINABLE MARKET</div>
+            <div class="v">4,500 groups by Year 3 · 12,000 by Year 5</div>
+            <div class="d">Won county by county through cooperative officers, county departments, NGOs and SACCO partners —
+              not through paid advertising.</div>
+          </div>
+        </div>
+        <div id="tierDetail"></div>
+
+        <h3 class="sec-title">How we get from 300,000 to 90,000</h3>
+        <div class="card">
+          <p class="tiny" style="margin-bottom:13px">Each filter is applied to the one above it. These are modelled
+            assumptions, not measured values — the arithmetic is shown so a judge or investor can attack it directly.</p>
+          <div id="funnelSteps"></div>
+        </div>
+
+        <h3 class="sec-title">Adoption model, Years 1–5</h3>
+        <div class="grid g21">
+          <div class="card">
+            <h4 style="font-size:.95rem;margin-bottom:4px">Groups onboarded</h4>
+            <p class="tiny" style="margin-bottom:13px">Bottom-up: each county partnership is assumed to yield 60–140 groups
+              in its first year, with 78% annual retention.</p>
+            <div id="growthChart"></div>
+          </div>
+          <div class="card">
+            <h4 style="font-size:.95rem;margin-bottom:10px">Year 3 unit picture</h4>
+            <div class="tiny" style="line-height:2">
+              Groups on platform <b>4,500</b><br>
+              Average members per group <b>22</b><br>
+              Active members <b>99,000</b><br>
+              Businesses listed <b>6,300</b><br>
+              SACCO partnerships <b>6</b><br>
+              Transaction value recorded <b>KSh 2.4B</b><br>
+              Modelled annual revenue <b>KSh 42M</b>
+            </div>
+            <div class="note" style="margin-top:11px;font-size:.72rem">Revenue is modelled from institutional deployments,
+              business promotion tools and training — not from member fees. Core chama and SACCO management stays free.</div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Revenue build</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Stream</th><th>Who pays</th><th>Year 3 modelled</th><th>Share</th></tr></thead>
+            <tbody id="revRows"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sec-title">Competitive positioning</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Capability</th><th>Chama apps</th><th>SACCO software</th><th>Mobile money</th><th>Digital lenders</th><th style="color:var(--teal)">This system</th></tr></thead>
+            <tbody id="compRows"></tbody>
+          </table>
+        </div>
+        <p class="tiny" style="margin-top:9px">We compare categories rather than named companies deliberately. The claim is
+          narrow: no existing product carries one verified identity across chama, SACCO, business and government activity in a
+          single auditable record that produces one score.</p>
+
+        <div class="note"><b>Note on figures.</b> The 300,000 chamas and KSh 300 billion pair originates in the Kenya
+          Association of Investment Groups' <i>Chama Handbook</i> and is still the figure cited by the Ministry of
+          Co-operatives; it is over a decade old and likely conservative today. MSME counts and GDP share come from the KNBS
+          MSME Survey. Formal financial access of 84.8% is from the 2024 FinAccess Household Survey (CBK, KNBS, FSD Kenya).
+          SAM, SOM, adoption and revenue figures are our own model and are labelled as such throughout. Verify all published
+          figures against the latest releases before submission.</div>
+      </section>
+
+      <!-- ================= ADMIN / TRUST ================= -->
+      <section class="page" id="p-admin">
+        <div class="modtag"><i>MODULE 10</i> · ADMINISTRATION, TRUST &amp; SECURITY</div>
+        <h1 class="ph1">Designed to survive scrutiny</h1>
+        <p class="lead">Judges, regulators and members all ask the same question in different words: what stops this being
+          abused? Here are the answers, with the limits stated as plainly as the features.</p>
+
+        <div class="grid g3">
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">🪪 Tiered verification</h4><p class="tiny">Phone and email at signup, verified by OTP. National ID when joining a chama or SACCO. KRA PIN only when applying for a loan or a government fund. Each field carries a stated purpose and a consent record.</p></div>
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">🔐 Role-based access</h4><p class="tiny">Authorisation is enforced server-side against granular permissions, not by hiding buttons. A member cannot read another group's data even with a modified client.</p></div>
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">🧾 Immutable audit</h4><p class="tiny">Who initiated, who approved, when and why. Financial records are never destructively deleted; reversals leave both entries visible.</p></div>
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">📴 Offline and USSD</h4><p class="tiny">Offline capture with sync on reconnection, low-data mode, and USSD/SMS fallback for members without a smartphone.</p></div>
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">🌐 Local languages</h4><p class="tiny">English and Kiswahili at launch, with Kenyan shilling and local date formatting, and plain-language labels throughout.</p></div>
+          <div class="card"><h4 style="font-size:.93rem;margin-bottom:5px">♿ WCAG 2.2 AA target</h4><p class="tiny">Keyboard navigation, visible focus, screen-reader labels, sufficient contrast, reduced-motion support, and text summaries for every chart.</p></div>
+        </div>
+
+        <h3 class="sec-title">Challenges and how we answer them</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Challenge</th><th>Proposed solution</th></tr></thead>
+            <tbody id="riskRows"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sec-title">Administrator functions</h3>
+        <div class="grid g4">
+          <div class="card tint"><b style="font-size:.86rem">Approve organisations</b><p class="tiny" style="margin-top:5px">Verify chama and SACCO registration before activation.</p></div>
+          <div class="card tint"><b style="font-size:.86rem">Monitor loans</b><p class="tiny" style="margin-top:5px">Portfolio at risk, arrears and unusual activity flags.</p></div>
+          <div class="card tint"><b style="font-size:.86rem">Manage users</b><p class="tiny" style="margin-top:5px">Roles, permissions, suspensions — every action reasoned and logged.</p></div>
+          <div class="card tint"><b style="font-size:.86rem">Generate reports</b><p class="tiny" style="margin-top:5px">Regulator-ready exports without manual assembly.</p></div>
+        </div>
+
+        <h3 class="sec-title">Your data, your rights</h3>
+        <div class="grid g4">
+          <div class="card"><b style="font-size:.86rem">Access</b><p class="tiny" style="margin-top:5px">See every record held about you.</p></div>
+          <div class="card"><b style="font-size:.86rem">Correct</b><p class="tiny" style="margin-top:5px">Challenge and fix an inaccurate record.</p></div>
+          <div class="card"><b style="font-size:.86rem">Export</b><p class="tiny" style="margin-top:5px">Take your history with you, in an open format.</p></div>
+          <div class="card"><b style="font-size:.86rem">Delete</b><p class="tiny" style="margin-top:5px">Withdraw consent and remove personal data.</p></div>
+        </div>
+        <p class="tiny" style="margin-top:10px">Groups own their records. The system does not sell personal financial data,
+          does not monetise sensitive information, and does not use protected attributes in scoring or targeting.</p>
+
+        <h3 class="sec-title">Audit trail — live</h3>
+        <div class="card" style="padding:6px 12px;overflow-x:auto">
+          <table>
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Object</th><th>Reason recorded</th></tr></thead>
+            <tbody id="auditRows"></tbody>
+          </table>
+        </div>
+
+        <h3 class="sec-title">What is not real in this prototype</h3>
+        <div class="card dark">
+          <p class="tiny" style="color:#CFE4DE;line-height:1.9">
+            ✗ No live M-Pesa, Airtel Money or bank integration — payment providers sit behind an interface with mock adapters.<br>
+            ✗ No live national identity or OTP verification — verification levels are simulated.<br>
+            ✗ No government system connection, endorsement or application submission.<br>
+            ✗ No marketplace checkout, escrow or settlement.<br>
+            ✗ No credit reference bureau connection — the score is internal to this platform only.<br>
+            ✗ No real member data — every name, amount and record here is fictional.<br>
+            ✓ The ledger arithmetic, approval workflow, score calculation and audit trail are real logic, not screenshots.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHATBOT ============ -->
+<button class="fab" data-act="toggleChat" aria-label="Open the financial assistant">💬<span class="dot"></span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Financial assistant">
+  <div class="chat-h">
+    <div class="cav">🤝</div>
+    <div><b>Rafiki</b><span>Financial literacy assistant</span></div>
+    <button class="close" data-act="toggleChat" aria-label="Close assistant">✕</button>
+  </div>
+  <div class="chat-dis">Educational guidance only — not professional financial or legal advice. Demonstration responses;
+    no live AI provider is connected in this prototype.</div>
+  <div class="chat-b" id="chatBody"></div>
+  <div class="chat-sug" id="chatSug"></div>
+  <div class="chat-f">
+    <input id="chatInput" placeholder="Ask about saving, loans, or your score…" aria-label="Message">
+    <button data-act="sendChat" aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+/* ===== delegation + nav ===== */
+function _call(n,a){const f=window[n];if(typeof f==='function'){a!==undefined?f(a):f();}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;_call(el.dataset.act,el.dataset.arg);});
+function go(p){
+  document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('[data-p="'+p+'"]').forEach(b=>b.classList.add('on'));
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('on'));
+  const pg=document.getElementById('p-'+p);if(pg)pg.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+
+const profiles={
+  member:{n:'Amina Wanjiku',r:'Chama member · SACCO member · Business owner · Nakuru',i:'AW',c:'#0E6E5C'},
+  official:{n:'Joseph Mutiso',r:'Treasurer · Tumaini Growth Chama',i:'JM',c:'#0A5446'},
+  sacco:{n:'Fanaka SACCO',r:'Credit officer · 41,200 members',i:'FS',c:'#062E29'},
+  business:{n:'Mwangaza Eco Foods',r:'Business owner · Food processing · Nakuru',i:'ME',c:'#4FC3A1'},
+  admin:{n:'System Administrator',r:'Platform operations · approvals, monitoring, reports',i:'SA',c:'#B8801F'}
+};
+document.querySelectorAll('#roleSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const p=profiles[b.dataset.r];
+  whoName.textContent=p.n;whoRole.textContent=p.r;av.textContent=p.i;av.style.background=p.c;
+  av.style.color=(b.dataset.r==='business')?'#04211D':'#fff';
+}));
+
+/* ============ MODULE MAP ============ */
+const modules=[
+  [1,'🪪','Registration &amp; KYC','ID, KRA PIN, OTP, documents','kyc'],
+  [2,'👥','Chama Module','Group savings and loans','chama'],
+  [3,'🏦','SACCO Module','Regulated savings and credit','sacco'],
+  [4,'🛒','Business Module','Visibility and working capital','business'],
+  [5,'🎯','Government Services','Funds, eligibility, tracking','gov'],
+  [6,'📈','Credit Score','Seven weighted factors','score'],
+  [7,'💰','Loan Management','Application to repayment','loans'],
+  [8,'📒','Savings Management','Deposits, goals, transactions','ledger'],
+  [9,'🔔','Notifications','Reminders across all modules',null],
+  [10,'🛡️','Administration','Approvals, monitoring, reports','admin']
+];
+document.getElementById('modMap').innerHTML=modules.map(m=>`
+  <button class="mod ${m[4]?'live':''}" ${m[4]?`data-act="go" data-arg="${m[4]}"`:''}>
+    <span class="no">${String(m[0]).padStart(2,'0')}</span>
+    <span class="em">${m[1]}</span>
+    <b>${m[2]}</b><span>${m[3]}</span>
+  </button>`).join('');
+
+const userTypes=[
+  ['Chama member','Contribute monthly, view group reports, request group loans','2, 7, 8'],
+  ['SACCO member','Save, hold fixed deposits, apply for loans, get statements','3, 7, 8'],
+  ['Individual business owner','List products, receive inquiries, access business loans','4, 6, 7'],
+  ['Government service applicant','Check eligibility, apply for funds, track status','5'],
+  ['Administrator','Approve organisations, monitor loans, generate reports','10']
+];
+document.getElementById('userTypes').innerHTML=userTypes.map(u=>
+  `<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td style="font-family:'JetBrains Mono';font-size:.76rem">${u[2]}</td></tr>`).join('');
+
+const join=['Download the app or visit the website','Create an account with ID, phone and email','Verify the phone number with OTP',
+  'Complete the profile','Choose an account type','Join or create a Chama or SACCO','Start saving',
+  'Build a credit score','Apply for loans','Access government funds'];
+document.getElementById('joinSteps').innerHTML=join.map((s,i)=>`
+  <div style="display:flex;align-items:center;gap:11px;padding:7px 0;${i<join.length-1?'border-bottom:1px solid var(--line-2)':''}">
+    <span style="width:26px;height:26px;border-radius:50%;background:${i<3?'var(--gold)':'var(--line-2)'};color:${i<3?'var(--ink)':'var(--muted)'};
+      display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:.72rem;flex-shrink:0">${i+1}</span>
+    <span style="font-size:.84rem">${s}</span>
+  </div>`).join('');
+
+/* ============================================================
+   MODULE 01 — REGISTRATION & KYC
+   ============================================================ */
+const GEO={
+  'Nakuru':{'Nakuru East':['Biashara','Flamingo','Menengai','Nakuru East','Kivumbini'],
+            'Naivasha':['Naivasha East','Hells Gate','Lake View','Maiella','Olkaria'],
+            'Molo':['Elburgon','Turi','Molo','Mariashoni']},
+  'Nairobi':{'Westlands':['Parklands','Kangemi','Mountain View','Kitisuru','Karura'],
+             'Dagoretti North':['Kilimani','Kawangware','Gatina','Kileleshwa','Kabiro'],
+             'Embakasi South':['Imara Daima','Kwa Njenga','Kware','Pipeline','Kwa Reuben']},
+  'Kiambu':{'Ruiru':['Biashara','Gatongora','Kahawa Sukari','Githurai','Mwiki'],
+            'Thika Town':['Township','Kamenu','Hospital','Gatuanyaga','Ngoliba'],
+            'Kikuyu':['Karai','Nachu','Sigona','Kikuyu','Kinoo']},
+  'Kisumu':{'Kisumu Central':['Railways','Migosi','Shaurimoyo','Market Milimani','Kondele'],
+            'Nyando':['East Kano','Awasi/Onjiko','Ahero','Kabonyo/Kanyagwal'],
+            'Muhoroni':['Miwani','Ombeyi','Masogo/Nyangoma','Chemelil']},
+  'Narok':{'Narok North':['Olpusimoru','Olokurto','Narok Town','Nkareta','Melili'],
+           'Narok West':['Ilmotiok','Mara','Siana','Naikarra'],
+           'Narok East':['Mosiro','Ildamat','Keekonyokie','Suswa']},
+  'Machakos':{'Machakos Town':['Kalama','Mua','Mumbuni North','Muvuti','Kola'],
+              'Athi River':['Athi River','Kinanie','Muthwani','Syokimau/Mulolongo'],
+              'Mwala':['Mbiuni','Makutano','Masii','Muthetheni','Wamunyu']},
+  'Uasin Gishu':{'Eldoret East':['Kapsoya','Kimumu','Racecourse','Cheptiret'],
+                 'Eldoret North':['Kiplombe','Kapsaos','Huruma','Kamukunji'],
+                 'Turbo':['Ngenyilel','Tapsagoi','Kamagut','Kiplombe']},
+  'Mombasa':{'Mvita':['Mji wa Kale','Tudor','Tononoka','Shimanzi','Majengo'],
+             'Nyali':['Frere Town','Ziwa la Ngombe','Mkomani','Kongowea'],
+             'Likoni':['Mtongwe','Shika Adabu','Bofu','Likoni','Timbwani']},
+  'Kakamega':{'Lurambi':['Butsotso East','Shieywe','Mahiakalo','Shirere'],
+              'Mumias East':['Lusheya/Lubinu','Malaha/Isongo','East Wanga'],
+              'Shinyalu':['Isukha North','Murhanda','Isukha Central','Shinyalu']},
+  'Kajiado':{'Kajiado North':['Olkeri','Ongata Rongai','Nkaimurunya','Oloolua','Ngong'],
+             'Kajiado Central':['Purko','Ildamat','Dalalekutuk','Matapato North'],
+             'Kajiado East':['Kaputiei North','Kitengela','Oloosirkon/Sholinke','Imaroro']}
+};
+
+const KYC={step:0, data:{}, docs:{}, otpOk:false, emailOk:false, consentKin:false, consentData:false, submitted:false};
+const STEPS=[
+  {n:'01',t:'Personal details'},
+  {n:'02',t:'Location & work'},
+  {n:'03',t:'Next of kin'},
+  {n:'04',t:'Phone & email'},
+  {n:'05',t:'Documents'},
+  {n:'06',t:'Trust profile'}
+];
+
+/* ---------- validators ---------- */
+const V={
+  name:v=>/^[A-Za-z][A-Za-z'\-\s]{4,60}$/.test(v.trim())&&v.trim().split(/\s+/).length>=2
+    ?'':'Enter your full legal name exactly as it appears on your ID — at least two names.',
+  id:v=>/^\d{7,8}$/.test(v.trim())?'':'A Kenyan National ID number is 7 or 8 digits, no spaces or letters.',
+  passport:v=>v.trim()===''||/^[A-Z]{1,2}\d{6,8}$/i.test(v.trim())?'':'Passport numbers look like A1234567. Leave blank if you have a National ID.',
+  kra:v=>/^[AP]\d{9}[A-Z]$/i.test(v.trim())?'':'A KRA PIN looks like A012345678Z — a letter, nine digits, then a letter.',
+  dob:v=>{
+    if(!v)return 'Enter your date of birth as shown on your ID.';
+    const d=new Date(v),now=new Date();
+    if(isNaN(d))return 'That date is not valid.';
+    let age=now.getFullYear()-d.getFullYear();
+    const m=now.getMonth()-d.getMonth();
+    if(m<0||(m===0&&now.getDate()<d.getDate()))age--;
+    if(age<18)return 'You must be at least 18 to register for financial services.';
+    if(age>110)return 'Please check the year — that date does not look right.';
+    return '';
+  },
+  gender:v=>v?'':'Select an option.',
+  phone:v=>/^(?:\+254|0)[17]\d{8}$/.test(v.replace(/\s/g,''))?'':'Use a Kenyan mobile number, for example 0712345678 or +254712345678.',
+  email:v=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())?'':'Enter a working email address — verification is sent there.',
+  county:v=>v?'':'Select your county.',
+  sub:v=>v?'':'Select your sub-county.',
+  ward:v=>v?'':'Select your ward.',
+  occupation:v=>v.trim().length>=3?'':'Tell us what you do — for example farmer, teacher, shopkeeper.',
+  address:v=>v.trim().length>=8?'':'Give an address someone could find you at — estate, street, house or plot number.',
+  kinName:v=>V.name(v),
+  kinRel:v=>v?'':'Select the relationship.',
+  kinPhone:v=>V.phone(v),
+  kinId:v=>v.trim()===''||/^\d{7,8}$/.test(v.trim())?'':'A National ID is 7 or 8 digits. This field is optional.',
+  kinEmail:v=>v.trim()===''||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim())?'':'That email address is not valid. This field is optional.',
+  kinAddress:v=>v.trim().length>=8?'':'Give an address where your next of kin can be reached.'
+};
+
+function fld(id,label,type,ph,why,req,extra){
+  return `<div class="fld">
+    <label for="k-${id}">${label} ${req?'<span class="req">*</span>':'<span class="opt">optional</span>'}</label>
+    ${type==='textarea'
+      ? `<textarea id="k-${id}" rows="2" placeholder="${ph}">${KYC.data[id]||''}</textarea>`
+      : `<input id="k-${id}" type="${type}" placeholder="${ph}" value="${KYC.data[id]||''}" ${extra||''}>`}
+    <div class="why">${why}</div>
+    <div class="err" id="e-${id}"></div></div>`;
+}
+function sel(id,label,opts,why,req,ph){
+  return `<div class="fld">
+    <label for="k-${id}">${label} ${req?'<span class="req">*</span>':'<span class="opt">optional</span>'}</label>
+    <select id="k-${id}"><option value="">${ph||'Select…'}</option>
+      ${opts.map(o=>`<option ${KYC.data[id]===o?'selected':''}>${o}</option>`).join('')}</select>
+    <div class="why">${why}</div>
+    <div class="err" id="e-${id}"></div></div>`;
+}
+
+/* ---------- step renderers ---------- */
+function stepPersonal(){
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Who you are</h3>
+  <p class="tiny" style="margin-bottom:16px">Enter these exactly as they appear on your National ID. A mismatch is the most
+    common reason verification is rejected later.</p>
+  <div class="fgrid g1">
+    ${fld('name','Full legal name','text','e.g. Amina Njeri Wanjiku','All three names as printed on your ID — not a nickname or short form.',1)}
+  </div>
+  <div class="fgrid" style="margin-top:13px">
+    ${fld('id','National ID number','text','12345678','Used to confirm you are a real, unique person. 7 or 8 digits.',1,'inputmode="numeric" class="mono"')}
+    ${fld('passport','Passport number','text','A1234567','Only if you do not hold a Kenyan National ID.',0,'class="mono"')}
+  </div>
+  <div class="fgrid" style="margin-top:13px">
+    ${fld('kra','KRA PIN','text','A012345678Z','Required for loan applications and government fund eligibility. Not used for anything else.',1,'class="mono" style="text-transform:uppercase"')}
+    ${fld('dob','Date of birth','date','','Confirms you are 18 or over, and checks age-restricted funds such as youth programmes.',1,'max="2008-12-31"')}
+  </div>
+  <div class="fgrid" style="margin-top:13px">
+    ${sel('gender','Gender',['Female','Male','Prefer not to say'],'Reported in anonymised form only, for programmes reserved for women.',1)}
+    ${fld('occupation','Occupation','text','e.g. Poultry farmer','Helps assess income patterns. Never used to decline anyone.',1)}
+  </div>`;
+}
+function stepLocation(){
+  const counties=Object.keys(GEO).sort();
+  const subs=KYC.data.county?Object.keys(GEO[KYC.data.county]):[];
+  const wards=(KYC.data.county&&KYC.data.sub&&GEO[KYC.data.county][KYC.data.sub])||[];
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Where you are</h3>
+  <p class="tiny" style="margin-bottom:16px">Location determines which county funds and local chamas you can see, and which
+    field officer supports you.</p>
+  <div class="fgrid g3">
+    ${sel('county','County',counties,'Your county of residence.',1,'Select county…')}
+    ${sel('sub','Sub-county',subs,KYC.data.county?'Within '+KYC.data.county+'.':'Choose a county first.',1,KYC.data.county?'Select sub-county…':'Choose a county first')}
+    ${sel('ward','Ward',wards,KYC.data.sub?'Within '+KYC.data.sub+'.':'Choose a sub-county first.',1,KYC.data.sub?'Select ward…':'Choose a sub-county first')}
+  </div>
+  <div class="fgrid g1" style="margin-top:13px">
+    ${fld('address','Physical address','textarea','e.g. Biashara Estate, Off Kenyatta Avenue, House No. 24','Used for document delivery and, with your consent, for field officer visits. Never shown to other members.',1)}
+  </div>
+  <div class="framework" style="margin-top:16px"><b>Kenya has 47 counties</b>
+    <div class="tiny">Ten are loaded in this prototype with real sub-counties and wards. The full production list is
+    maintained by administrators without a code change, so boundary revisions do not require a release.</div></div>`;
+}
+function stepKin(){
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Your next of kin</h3>
+  <p class="tiny" style="margin-bottom:16px">One person your group can contact if you cannot be reached, and who your savings
+    would pass to.</p>
+  <div class="fgrid">
+    ${fld('kinName','Next of kin full name','text','e.g. Peter Kamau Wanjiku','The person you nominate.',1)}
+    ${sel('kinRel','Relationship',['Spouse','Parent','Child','Sibling','Guardian','Other relative','Friend'],'How they are related to you.',1)}
+  </div>
+  <div class="fgrid" style="margin-top:13px">
+    ${fld('kinPhone','Phone number','tel','0712345678','A number they answer. We do not contact them unless you cannot be reached.',1,'class="mono"')}
+    ${fld('kinId','National ID','text','12345678','Speeds up a claim if it is ever needed.',0,'inputmode="numeric" class="mono"')}
+  </div>
+  <div class="fgrid" style="margin-top:13px">
+    ${fld('kinEmail','Email address','email','name@example.com','An alternative way to reach them.',0)}
+    ${fld('kinAddress','Physical address','text','Estate, street, house number','Where they can be found.',1)}
+  </div>
+  <div class="consent">
+    <input type="checkbox" id="kinConsent" ${KYC.consentKin?'checked':''}>
+    <label for="kinConsent"><b>I have told this person that I am registering them as my next of kin,</b> and I understand
+      their details are stored to contact them if I cannot be reached, and to identify who my savings pass to. Their details
+      are never shown to other members, never used for marketing, and I can change or remove them at any time from my profile.</label>
+  </div>
+  <div class="note" style="margin-top:13px;font-size:.75rem"><b>Why consent matters here.</b> These are someone else's
+    personal details, not yours. Kenya's Data Protection Act treats that seriously, and so do we — which is why we ask you
+    to confirm you have actually spoken to them rather than simply ticking a box on their behalf.</div>`;
+}
+function stepVerify(){
+  const ph=KYC.data.phone||'', em=KYC.data.email||'';
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Confirm your phone and email</h3>
+  <p class="tiny" style="margin-bottom:14px">This is how the group reaches you about contributions, meetings and loan
+    decisions — so it has to be a number you actually control.</p>
+
+  <div class="note" style="margin-top:0"><b>The SIM must be registered in your own name.</b> The phone number used for
+    registration should belong to you and must be registered using your original identification documents. A number
+    registered to someone else cannot be verified, and a loan cannot be disbursed to it.</div>
+
+  <div class="fgrid" style="margin-top:14px">
+    ${fld('phone','Phone number','tel','0712345678','Your own SIM, registered in your legal name.',1,'class="mono"')}
+    ${fld('email','Email address','email','name@example.com','For statements, receipts and account recovery.',1)}
+  </div>
+
+  <div class="card" style="margin-top:15px;background:#F6FAF9">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><b style="font-size:.88rem">📱 Phone verification</b>
+        <div class="tiny" id="otpHint">Enter a valid number above, then request a code.</div></div>
+      <span class="pill ${KYC.otpOk?'b-good':'b-ink'}" id="otpPill">${KYC.otpOk?'Verified':'Not verified'}</span>
+    </div>
+    <div id="otpArea" style="margin-top:11px"></div>
+  </div>
+
+  <div class="card" style="margin-top:12px;background:#F6FAF9">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><b style="font-size:.88rem">✉️ Email verification</b>
+        <div class="tiny">A confirmation link is sent to the address above.</div></div>
+      <span class="pill ${KYC.emailOk?'b-good':'b-ink'}" id="emPill">${KYC.emailOk?'Verified':'Not verified'}</span>
+    </div>
+    <button class="btn btn-o" style="margin-top:11px;padding:8px 15px;font-size:.78rem" data-act="verifyEmail"
+      ${KYC.emailOk?'disabled':''}>${KYC.emailOk?'✓ Email confirmed':'Send confirmation link'}</button>
+    <div id="emMsg"></div>
+  </div>`;
+}
+const DOCS=[
+  ['idFront','National ID — front','Clear photo or scan of the front face.',1],
+  ['idBack','National ID — back','The reverse side, showing the serial.',1],
+  ['passport','Passport','Only if you do not hold a National ID.',0],
+  ['kraCert','KRA PIN certificate','Downloaded from iTax as a PDF.',1],
+  ['photo','Passport photo','Plain background, face clearly visible.',1],
+  ['signature','Digital signature','A photo of your signature on white paper.',1],
+  ['address','Proof of address','A utility bill or letter, under 3 months old.',0]
+];
+function stepDocs(){
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Upload your documents</h3>
+  <p class="tiny" style="margin-bottom:14px">JPG, PNG or PDF, up to 5 MB each. Take the photo in good light with all four
+    corners visible — blurred or cropped documents are the main reason a review comes back.</p>
+  <div class="grid g2">
+    ${DOCS.map(d=>{
+      const f=KYC.docs[d[0]];
+      return `<div class="upl ${f?'done':''}" id="u-${d[0]}">
+        <div class="uh"><div><b>${d[1]}</b>${d[3]?' <span class="req" style="color:var(--bad)">*</span>':' <span class="opt" style="color:var(--muted);font-size:.68rem">optional</span>'}
+          <div class="tiny">${d[2]}</div></div>
+          ${f?'<span class="pill b-good">Attached</span>':''}</div>
+        <input type="file" accept="image/jpeg,image/png,application/pdf" data-doc="${d[0]}">
+        <div class="tiny" id="f-${d[0]}" style="margin-top:6px">${f?`✓ ${f.name} · ${f.size}`:''}</div>
+        <div class="err" id="de-${d[0]}"></div></div>`;}).join('')}
+  </div>
+  <div class="consent" style="margin-top:15px">
+    <input type="checkbox" id="dataConsent" ${KYC.consentData?'checked':''}>
+    <label for="dataConsent"><b>I confirm these documents are mine and the details I have given are true.</b> I consent to
+      them being stored securely and used to verify my identity, assess loan applications I make, and check my eligibility
+      for programmes I apply to. I can request a copy of everything held about me, correct it, export it, or withdraw this
+      consent and have my personal data deleted.</label>
+  </div>
+  <div class="note" style="font-size:.75rem"><b>In this prototype nothing leaves your device.</b> Files you select are read
+    in the browser to show the name and size, then discarded. There is no upload, no server and no storage.</div>`;
+}
+function stepTrust(){
+  const pct=completion();
+  if(!KYC.submitted){
+    return `<h3 style="font-size:1.12rem;margin-bottom:5px">Review and submit</h3>
+    <p class="tiny" style="margin-bottom:15px">Check these details before submitting. After submission you can still correct
+      anything, but changes to your name, ID or KRA PIN will send the profile back for review.</p>
+    <div class="grid g2">
+      <div>
+        <h4 style="font-size:.88rem;margin-bottom:7px;color:var(--teal)">Personal</h4>
+        ${sm('Full legal name',KYC.data.name)}${sm('National ID',KYC.data.id)}
+        ${sm('Passport',KYC.data.passport||'—')}${sm('KRA PIN',(KYC.data.kra||'').toUpperCase())}
+        ${sm('Date of birth',KYC.data.dob)}${sm('Gender',KYC.data.gender)}
+        ${sm('Occupation',KYC.data.occupation)}
+      </div>
+      <div>
+        <h4 style="font-size:.88rem;margin-bottom:7px;color:var(--teal)">Contact &amp; location</h4>
+        ${sm('Phone',KYC.data.phone)}${sm('Email',KYC.data.email)}
+        ${sm('County',KYC.data.county)}${sm('Sub-county',KYC.data.sub)}${sm('Ward',KYC.data.ward)}
+        ${sm('Address',KYC.data.address)}
+        <h4 style="font-size:.88rem;margin:14px 0 7px;color:var(--teal)">Next of kin</h4>
+        ${sm('Name',KYC.data.kinName)}${sm('Relationship',KYC.data.kinRel)}${sm('Phone',KYC.data.kinPhone)}
+      </div>
+    </div>
+    <div class="framework" style="margin-top:16px"><b>Documents attached</b>
+      <div class="tiny">${Object.keys(KYC.docs).length} of ${DOCS.length} — ${DOCS.filter(d=>d[3]&&!KYC.docs[d[0]]).length===0?'all required documents present.':'some required documents are still missing.'}</div></div>
+    <button class="btn btn-p btn-lg" style="width:100%;margin-top:15px" data-act="submitKyc">Submit for verification</button>`;
+  }
+  const factors=[
+    ['Profile completion',pct,'All required fields and documents present'],
+    ['Identity verification',KYC.otpOk&&KYC.emailOk?70:40,'Email and phone confirmed; ID under review'],
+    ['Contribution consistency',0,'No history yet — not counted against you'],
+    ['Loan repayment',0,'No history yet — not counted against you'],
+    ['Meeting attendance',0,'No history yet — not counted against you'],
+    ['Voting participation',0,'No history yet — not counted against you'],
+    ['Community reputation',0,'No history yet — not counted against you']
+  ];
+  const active=factors.filter(f=>f[1]>0);
+  const trust=Math.round(active.reduce((s,f)=>s+f[1],0)/active.length);
+  const lvl=trust>=85?'Established':trust>=65?'Building':trust>=40?'New member':'Getting started';
+  return `<h3 style="font-size:1.12rem;margin-bottom:5px">Your Member Trust Profile</h3>
+  <p class="tiny" style="margin-bottom:15px">Submitted successfully. Your profile is now visible to chamas you apply to join.</p>
+  <div class="grid g2">
+    <div class="card" style="text-align:center">
+      <div class="trustring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="60" fill="none" stroke="#EDF3F1" stroke-width="13"/>
+          <circle cx="75" cy="75" r="60" fill="none" stroke="${trust>=65?'#4FC3A1':'#E9A63B'}" stroke-width="13"
+            stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="${377*(1-trust/100)}"
+            transform="rotate(-90 75 75)"/>
+        </svg>
+        <div class="tn"><div class="v" style="color:${trust>=65?'var(--ok)':'var(--gold-dp)'}">${trust}</div>
+          <div class="l">Trust level</div></div>
+      </div>
+      <div style="margin-top:8px"><span class="pill ${trust>=65?'b-good':'b-warn'}" style="font-size:.75rem;padding:4px 13px">${lvl}</span></div>
+      <p class="tiny" style="margin-top:11px;text-align:left">You can now apply to join a chama. Trust grows with
+        participation — contributions, attendance and voting — not with time alone.</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:.9rem;margin-bottom:9px">What builds it</h4>
+      ${factors.map(f=>`<div class="tfac">
+        <div class="tl">${f[0]}<div class="tiny" style="font-size:.66rem">${f[2]}</div></div>
+        <div class="tt"><div class="kbar" style="margin-top:0"><i style="width:${f[1]}%;background:${f[1]===0?'var(--line)':'var(--teal)'}"></i></div></div>
+        <div class="tv" style="color:${f[1]===0?'var(--muted)':'var(--text)'}">${f[1]===0?'—':f[1]+'%'}</div></div>`).join('')}
+      <p class="tiny" style="margin-top:11px">Factors with no history are marked with a dash and left out of the average.
+        A new member is not scored as untrustworthy for being new.</p>
+    </div>
+  </div>
+  <div class="note"><b>This is not a credit score.</b> The Trust Profile measures who you are and how you participate —
+    verification, completeness, attendance, voting and reputation. It is separate from the Credit Score in module 6, which
+    measures how you handle money. The two are never combined into one number, because identity and financial behaviour are
+    different things and merging them would let one hide the other.</div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn btn-p" data-act="go" data-arg="chama">Apply to join a chama →</button>
+    <button class="btn btn-o" data-act="go" data-arg="score">See the Credit Score (module 6) →</button>
+    <button class="btn btn-o" data-act="resetKyc">Start a new registration</button>
+  </div>`;
+}
+function sm(k,v){return `<div class="summ"><span class="sk">${k}</span><span class="sv">${v||'—'}</span></div>`;}
+
+/* ---------- progress ---------- */
+function completion(){
+  const req=['name','id','kra','dob','gender','occupation','county','sub','ward','address',
+    'kinName','kinRel','kinPhone','kinAddress','phone','email'];
+  let done=req.filter(k=>KYC.data[k]&&String(KYC.data[k]).trim()!=='').length;
+  let total=req.length+DOCS.filter(d=>d[3]).length+4; // +otp,email,2 consents
+  done+=DOCS.filter(d=>d[3]&&KYC.docs[d[0]]).length;
+  if(KYC.otpOk)done++; if(KYC.emailOk)done++;
+  if(KYC.consentKin)done++; if(KYC.consentData)done++;
+  return Math.round(done/total*100);
+}
+function renderLevels(){
+  const pct=completion();
+  const L=[
+    ['Email verified',KYC.emailOk,'✉️'],
+    ['Phone verified',KYC.otpOk,'📱'],
+    ['Identity submitted',KYC.submitted,'🪪'],
+    ['Identity under review',KYC.submitted?'pend':false,'🔍'],
+    ['Fully verified member',false,'✅']
+  ];
+  document.getElementById('vLevels').innerHTML=L.map(l=>{
+    const cls=l[1]==='pend'?'pend':l[1]?'done':'';
+    const badge=l[1]==='pend'?'<span class="pill b-warn">In review</span>':l[1]?'<span class="pill b-good">Done</span>':'<span class="pill b-ink">Pending</span>';
+    return `<div class="vl ${cls}"><div class="vi">${l[2]}</div>
+      <div style="flex:1"><b>${l[0]}</b></div>${badge}</div>`;}).join('')+
+    `<p class="tiny" style="margin-top:9px">Full verification requires a review against an authorised identity provider.
+      None is configured in this prototype, so that final level is never reached here.</p>`;
+  document.getElementById('kycBar').style.width=pct+'%';
+  document.getElementById('kycPct').textContent=pct+'%';
+}
+function renderWiz(){
+  document.getElementById('wiz').innerHTML=STEPS.map((s,i)=>
+    `<div class="wstep ${i===KYC.step?'on':i<KYC.step?'ok':''}">
+      <div class="wn">${i<KYC.step?'✓':'STEP '+s.n}</div><b>${s.t}</b></div>`).join('');
+}
+function renderKyc(){
+  renderWiz();
+  const R=[stepPersonal,stepLocation,stepKin,stepVerify,stepDocs,stepTrust];
+  document.getElementById('kycCard').innerHTML=R[KYC.step]();
+  document.getElementById('kycNav').innerHTML=
+    (KYC.step>0?'<button class="btn btn-o" data-act="kycBack">← Back</button>':'')+
+    (KYC.step<5?'<button class="btn btn-p" data-act="kycNext">Continue →</button>':'')+
+    (KYC.step<5?'<button class="btn btn-o" data-act="kycFill">⚡ Fill with demo data</button>':'');
+  bindKyc();
+  if(KYC.step===3)renderOtp();
+  renderLevels();
+}
+function bindKyc(){
+  document.querySelectorAll('#kycCard input,#kycCard select,#kycCard textarea').forEach(el=>{
+    if(el.type==='file'){
+      el.addEventListener('change',e=>handleDoc(el.dataset.doc,e.target.files[0]));return;
+    }
+    if(el.type==='checkbox')return;
+    if(!el.id.startsWith('k-'))return;
+    const key=el.id.slice(2);
+    el.addEventListener('input',()=>{KYC.data[key]=el.value;renderLevels();
+      if(el.classList.contains('bad'))checkField(key,el);});
+    el.addEventListener('blur',()=>checkField(key,el));
+    if(el.tagName==='SELECT')el.addEventListener('change',()=>{
+      KYC.data[key]=el.value;
+      if(key==='county'){KYC.data.sub='';KYC.data.ward='';renderKyc();return;}
+      if(key==='sub'){KYC.data.ward='';renderKyc();return;}
+      checkField(key,el);renderLevels();
+    });
+  });
+  const kc=document.getElementById('kinConsent');
+  if(kc)kc.addEventListener('change',()=>{KYC.consentKin=kc.checked;renderLevels();});
+  const dc=document.getElementById('dataConsent');
+  if(dc)dc.addEventListener('change',()=>{KYC.consentData=dc.checked;renderLevels();});
+}
+function checkField(key,el){
+  if(!V[key])return true;
+  const msg=V[key](el.value||'');
+  const err=document.getElementById('e-'+key);
+  if(msg){el.classList.add('bad');el.classList.remove('good');if(err){err.textContent=msg;err.classList.add('show');}return false;}
+  el.classList.remove('bad');if(el.value)el.classList.add('good');
+  if(err)err.classList.remove('show');
+  return true;
+}
+const STEPFIELDS=[
+  ['name','id','passport','kra','dob','gender','occupation'],
+  ['county','sub','ward','address'],
+  ['kinName','kinRel','kinPhone','kinId','kinEmail','kinAddress'],
+  ['phone','email'],[],[]
+];
+function kycNext(){
+  const keys=STEPFIELDS[KYC.step];
+  let ok=true,first=null;
+  keys.forEach(k=>{
+    const el=document.getElementById('k-'+k);
+    if(!el)return;
+    KYC.data[k]=el.value;
+    if(!checkField(k,el)){ok=false;if(!first)first=el;}
+  });
+  if(KYC.step===0&&!KYC.data.id&&!KYC.data.passport)ok=false;
+  if(KYC.step===2&&!KYC.consentKin){
+    ok=false;alert('Please confirm you have told your next of kin that you are registering them.\n\nThese are another person\'s details — we ask you to confirm you have actually spoken to them.');
+  }
+  if(KYC.step===3){
+    if(!KYC.otpOk||!KYC.emailOk){
+      ok=false;
+      alert('Verify both your phone and your email before continuing.\n\nThis is how your group reaches you about contributions, meetings and loan decisions.');
+    }
+  }
+  if(KYC.step===4){
+    const missing=DOCS.filter(d=>d[3]&&!KYC.docs[d[0]]);
+    if(missing.length){ok=false;alert('Still needed:\n\n• '+missing.map(m=>m[1]).join('\n• '));}
+    else if(!KYC.consentData){ok=false;alert('Please confirm your details are true and consent to identity verification.');}
+  }
+  if(!ok){if(first){first.focus();first.scrollIntoView({block:'center',behavior:'smooth'});}return;}
+  KYC.step++;renderKyc();window.scrollTo({top:0,behavior:'smooth'});
+}
+function kycBack(){if(KYC.step>0){KYC.step--;renderKyc();window.scrollTo({top:0,behavior:'smooth'});}}
+
+/* ---------- OTP ---------- */
+let otpCode=null,otpTimer=null,otpLeft=0;
+function renderOtp(){
+  const a=document.getElementById('otpArea');if(!a)return;
+  if(KYC.otpOk){a.innerHTML=`<p class="tiny">✓ ${KYC.data.phone} confirmed. If you change your number you will verify again.</p>`;return;}
+  if(otpCode===null){
+    a.innerHTML=`<button class="btn btn-o" style="padding:8px 15px;font-size:.78rem" data-act="sendOtp">Send verification code</button>`;
+    return;
+  }
+  a.innerHTML=`<p class="tiny">Code sent to <b>${KYC.data.phone}</b>. It expires in <b id="otpLeft">${otpLeft}</b> seconds.</p>
+    <div class="otpbox">${[0,1,2,3,4,5].map(i=>`<input id="o${i}" maxlength="1" inputmode="numeric" aria-label="Digit ${i+1}">`).join('')}</div>
+    <div id="otpErr" class="tiny" style="text-align:center;color:var(--bad);min-height:16px"></div>
+    <p class="tiny" style="text-align:center">Demonstration code: <b class="mono">${otpCode}</b> — a real deployment sends this by SMS.</p>
+    <div style="text-align:center;margin-top:8px"><button class="btn btn-o" style="padding:6px 13px;font-size:.74rem" data-act="sendOtp">Resend code</button></div>`;
+  const ins=[...Array(6)].map((_,i)=>document.getElementById('o'+i));
+  ins.forEach((inp,i)=>{
+    inp.addEventListener('input',()=>{
+      inp.value=inp.value.replace(/\D/g,'');
+      inp.classList.toggle('filled',!!inp.value);
+      if(inp.value&&i<5)ins[i+1].focus();
+      const entered=ins.map(x=>x.value).join('');
+      if(entered.length===6)checkOtp(entered,ins);
+    });
+    inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0)ins[i-1].focus();});
+  });
+  ins[0].focus();
+}
+function sendOtp(){
+  const el=document.getElementById('k-phone');
+  if(el){KYC.data.phone=el.value;if(!checkField('phone',el)){el.focus();return;}}
+  otpCode=String(Math.floor(100000+Math.random()*900000));
+  otpLeft=120;
+  clearInterval(otpTimer);
+  otpTimer=setInterval(()=>{
+    otpLeft--;
+    const t=document.getElementById('otpLeft');if(t)t.textContent=otpLeft;
+    if(otpLeft<=0){clearInterval(otpTimer);otpCode=null;if(KYC.step===3)renderOtp();}
+  },1000);
+  const h=document.getElementById('otpHint');
+  if(h)h.textContent='A 6-digit code was sent by SMS. It expires in 2 minutes.';
+  renderOtp();
+}
+function checkOtp(entered,ins){
+  const err=document.getElementById('otpErr');
+  if(entered===otpCode){
+    KYC.otpOk=true;clearInterval(otpTimer);
+    document.getElementById('otpPill').textContent='Verified';
+    document.getElementById('otpPill').className='pill b-good';
+    document.getElementById('otpHint').textContent='Phone number confirmed.';
+    renderOtp();renderLevels();
+  }else{
+    err.textContent='That code does not match. Check the digits and try again.';
+    ins.forEach(x=>{x.value='';x.classList.remove('filled');});ins[0].focus();
+  }
+}
+function verifyEmail(){
+  const el=document.getElementById('k-email');
+  if(el){KYC.data.email=el.value;if(!checkField('email',el)){el.focus();return;}}
+  const m=document.getElementById('emMsg');
+  m.innerHTML=`<p class="tiny" style="margin-top:9px">Sending…</p>`;
+  setTimeout(()=>{
+    KYC.emailOk=true;
+    document.getElementById('emPill').textContent='Verified';
+    document.getElementById('emPill').className='pill b-good';
+    m.innerHTML=`<p class="tiny" style="margin-top:9px">✓ Confirmed. In a real deployment you would click a link sent to
+      <b>${KYC.data.email}</b>; this prototype confirms it directly.</p>`;
+    renderLevels();
+  },1100);
+}
+
+/* ---------- documents ---------- */
+function handleDoc(key,file){
+  const err=document.getElementById('de-'+key);
+  const box=document.getElementById('u-'+key);
+  const lbl=document.getElementById('f-'+key);
+  err.classList.remove('show');
+  if(!file)return;
+  const okType=['image/jpeg','image/png','application/pdf'].includes(file.type);
+  if(!okType){err.textContent='That file type is not accepted. Use JPG, PNG or PDF.';err.classList.add('show');
+    box.classList.remove('done');delete KYC.docs[key];lbl.textContent='';renderLevels();return;}
+  if(file.size>5*1024*1024){err.textContent=`That file is ${(file.size/1048576).toFixed(1)} MB. The limit is 5 MB — try photographing it again at a lower resolution.`;
+    err.classList.add('show');box.classList.remove('done');delete KYC.docs[key];lbl.textContent='';renderLevels();return;}
+  const size=file.size<1024*1024?Math.round(file.size/1024)+' KB':(file.size/1048576).toFixed(1)+' MB';
+  KYC.docs[key]={name:file.name,size};
+  box.classList.add('done');
+  lbl.textContent=`✓ ${file.name} · ${size}`;
+  if(!box.querySelector('.pill')){
+    box.querySelector('.uh').insertAdjacentHTML('beforeend','<span class="pill b-good">Attached</span>');
+  }
+  renderLevels();
+}
+
+/* ---------- submit / demo ---------- */
+function submitKyc(){
+  KYC.submitted=true;renderKyc();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetKyc(){
+  KYC.step=0;KYC.data={};KYC.docs={};KYC.otpOk=false;KYC.emailOk=false;
+  KYC.consentKin=false;KYC.consentData=false;KYC.submitted=false;otpCode=null;clearInterval(otpTimer);
+  renderKyc();window.scrollTo({top:0,behavior:'smooth'});
+}
+function kycFill(){
+  Object.assign(KYC.data,{
+    name:'Amina Njeri Wanjiku',id:'28471935',passport:'',kra:'A012345678Z',dob:'1991-04-17',
+    gender:'Female',occupation:'Poultry farmer and shopkeeper',
+    county:'Nakuru',sub:'Nakuru East',ward:'Biashara',
+    address:'Biashara Estate, off Kenyatta Avenue, House No. 24',
+    kinName:'Peter Kamau Wanjiku',kinRel:'Spouse',kinPhone:'0722118934',kinId:'26193847',
+    kinEmail:'p.wanjiku@example.com',kinAddress:'Biashara Estate, off Kenyatta Avenue, House No. 24',
+    phone:'0712345678',email:'amina.wanjiku@example.com'
+  });
+  KYC.consentKin=true;KYC.consentData=true;
+  DOCS.forEach(d=>{if(d[3])KYC.docs[d[0]]={name:d[0]+'.jpg',size:'842 KB'};});
+  renderKyc();
+}
+renderKyc();
+
+/* ============ CHAMA ============ */
+const members=[
+  ['Amina Wanjiku','Member','Mar 2019','68/70','92%','—','Current'],
+  ['Joseph Mutiso','Treasurer','Mar 2019','70/70','100%','—','Current'],
+  ['Peter Odhiambo','Chairperson','Mar 2019','69/70','97%','KSh 18,000','Current'],
+  ['Grace Njeri','Member','Jun 2020','68/70','88%','Pending KSh 45,000','Current'],
+  ['Samuel Kiprop','Secretary','Mar 2019','67/70','94%','—','Current'],
+  ['Fatuma Hassan','Member','Jan 2021','62/66','79%','KSh 30,000','Current'],
+  ['David Kimani','Member','Aug 2021','54/60','71%','—','In arrears'],
+  ['Lucy Achieng','Member','Feb 2022','52/54','90%','—','Current'],
+  ['Brian Otieno','Member','Sep 2022','46/47','85%','KSh 73,000','Repaying'],
+  ['Mercy Chebet','Member','Mar 2023','40/41','96%','—','Current'],
+  ['Alice Muthoni','Member','Nov 2023','32/33','91%','—','Current'],
+  ['John Waweru','Member','Jul 2024','24/25','88%','—','Current']
+];
+document.getElementById('memberRows').innerHTML=members.map(m=>{
+  const c=m[6]==='In arrears'?'b-bad':m[6]==='Repaying'?'b-warn':'b-good';
+  return `<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td>${m[4]}</td><td>${m[5]}</td><td><span class="pill ${c}">${m[6]}</span></td></tr>`;
+}).join('');
+document.getElementById('ctbMember').innerHTML=members.map(m=>`<option>${m[0]}</option>`).join('');
+(function(){
+  const d=[['Mar',30,27.5],['Apr',30,30],['May',30,30],['Jun',30,30],['Jul',30,30],['Aug',30,27.5]];
+  document.getElementById('contribChart').innerHTML=d.map(x=>{
+    const p=Math.round(x[2]/x[1]*100);
+    return `<div class="mrow"><div class="mlab">${x[0]} 2026</div>
+      <div class="mtrack"><div class="mfill" style="width:${p}%;background:${p<100?'var(--gold)':'var(--teal)'}"></div></div>
+      <div class="mval">KSh ${x[2]}k</div></div>`;
+  }).join('')+`<p class="tiny" style="margin-top:8px">Text summary: expected KSh 30,000 each month. March and August each
+    received KSh 27,500 — one member missed a KSh 2,500 contribution in both months.</p>`;
+})();
+
+/* ============ SACCO ============ */
+const saccoProducts=[
+  ['Emergency loan','KSh 50,000','1% p.m.','6 months','1','Auto if score ≥ 650'],
+  ['Development loan','3× deposits','1.2% p.m.','36 months','3','Committee'],
+  ['School fees loan','KSh 200,000','1% p.m.','12 months','2','Committee'],
+  ['Business loan','KSh 500,000','1.4% p.m.','24 months','3','Committee + security'],
+  ['Asset finance','80% of asset','1.5% p.m.','48 months','2','Committee + asset charge']
+];
+document.getElementById('saccoProducts').innerHTML=saccoProducts.map(p=>
+  `<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]}</td>
+   <td><span class="pill ${p[5].startsWith('Auto')?'b-good':'b-ink'}">${p[5]}</span></td></tr>`).join('');
+function statement(){
+  document.getElementById('stmtMsg').innerHTML=`<div class="framework" style="margin-top:11px"><b>Statement STM-2026-0841 generated</b>
+    <div class="tiny">Period 1 Jan – 31 Jul 2026 · 47 transactions · opening KSh 236,260 · closing KSh 268,600.
+    In the full product this downloads as PDF and CSV, signed and regulator-ready. Nothing is assembled by hand.</div></div>`;
+}
+
+/* ============ LEDGER ============ */
+let seq=418,last=null;
+const txs=[
+  ['TXN-2026-00417','12 Aug 2026','M2','Monthly contribution · L. Achieng','1010 Mobile Money','3010 Contributions','2,500','Posted'],
+  ['TXN-2026-00416','11 Aug 2026','M7','Loan repayment · B. Otieno','1010 Mobile Money','1210 Loans Receivable','8,200','Posted'],
+  ['TXN-2026-00415','10 Aug 2026','M3','SACCO fixed deposit · A. Wanjiku','1010 Mobile Money','3070 Fixed Deposits','100,000','Posted'],
+  ['TXN-2026-00414','09 Aug 2026','M2','Reversal of TXN-00411 · wrong member','3010 Contributions','1010 Mobile Money','2,500','Reversal'],
+  ['TXN-2026-00413','08 Aug 2026','M7','Loan disbursement · F. Hassan','1210 Loans Receivable','1010 Mobile Money','30,000','Posted'],
+  ['TXN-2026-00412','07 Aug 2026','M4','Business income · Mwangaza Eco Foods','1010 Mobile Money','4020 Business Income','14,800','Posted']
+];
+function renderTx(){
+  document.getElementById('txRows').innerHTML=txs.map(t=>{
+    const c=t[7]==='Reversal'?'b-warn':'b-good';
+    return `<tr><td style="font-family:'JetBrains Mono';font-size:.75rem">${t[0]}</td><td>${t[1]}</td>
+      <td><span class="pill b-ink">${t[2]}</span></td><td>${t[3]}</td>
+      <td class="tiny">${t[4]}</td><td class="tiny">${t[5]}</td>
+      <td style="font-family:'JetBrains Mono';font-weight:600">${t[6]}</td><td><span class="pill ${c}">${t[7]}</span></td></tr>`;
+  }).join('');
+}
+renderTx();
+function lg(h){const c=document.getElementById('ledgerConsole');const d=document.createElement('div');d.innerHTML=h;c.appendChild(d);c.scrollTop=c.scrollHeight;}
+const money=n=>Number(n).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const stamp=()=>new Date().toLocaleTimeString('en-GB',{hour12:false});
+
+function postEntry(){
+  const member=document.getElementById('ctbMember').value;
+  const [mcode,mname]=document.getElementById('ctbSrc').value.split('|');
+  const [code,acct]=document.getElementById('ctbType').value.split('|');
+  const dr=+document.getElementById('ctbAmt').value||0, cr=+document.getElementById('ctbCr').value||0;
+  const L={mon:'Monthly contribution',wel:'Welfare contribution',sav:'SACCO savings deposit',shr:'Share capital',biz:'Business income',pen:'Late penalty'};
+  lg(`<span class="t">[${stamp()}] // POST ${L[code]} · ${member} · ${mcode} ${mname} · KSh ${money(dr)}</span>`);
+  if(dr<=0){lg(`<span class="x">  ✗ REJECTED — amount must be greater than zero.</span>`);return;}
+
+  if(dr!==cr){
+    seq++;
+    jeId.textContent='TXN-2026-'+String(seq).padStart(5,'0');
+    jeStatus.textContent='Rejected';jeStatus.className='pill b-bad';
+    jeDesc.textContent=`${L[code]} · ${member} · ${mcode} · ${mname}`;
+    jeLines.innerHTML=`<div class="je-line"><span class="dc dr">Dr</span><span class="acct">1010 · Mobile Money Wallet</span><span class="amt">${money(dr)}</span></div>
+      <div class="je-line"><span class="dc cr">Cr</span><span class="acct">${acct}</span><span class="amt">${money(cr)}</span></div>`;
+    jeCheck.className='je-check fail';
+    jeBal.textContent=`✗ Out of balance by KSh ${money(Math.abs(dr-cr))}`;jeBal.style.color='var(--bad)';
+    jeAudit.textContent='Nothing was written. The transaction was refused before it reached the database.';
+    lg(`<span class="a">  LEDGER</span> validating transaction…`);
+    lg(`<span class="x">  ✗ REJECTED — debits (${money(dr)}) ≠ credits (${money(cr)}).</span>`);
+    lg(`<span class="w">  ⛔ No partial write. Balances unchanged. Nothing to reconcile later.</span>`);
+    return;
+  }
+  seq++;
+  const id='TXN-2026-'+String(seq).padStart(5,'0');
+  jeId.textContent=id;jeStatus.textContent='Posted';jeStatus.className='pill b-good';
+  jeDesc.textContent=`${L[code]} · ${member} · ${mcode} · ${mname}`;
+  jeLines.innerHTML=`<div class="je-line"><span class="dc dr">Dr</span><span class="acct">1010 · Mobile Money Wallet</span><span class="amt">${money(dr)}</span></div>
+    <div class="je-line" style="animation-delay:.1s"><span class="dc cr">Cr</span><span class="acct">${acct}</span><span class="amt">${money(cr)}</span></div>`;
+  jeCheck.className='je-check';jeBal.textContent='✓ Debits = Credits';jeBal.style.color='var(--ok)';
+  jeAudit.textContent=`Approved by Treasurer (J. Mutiso) · Digital receipt issued · ${new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}, ${stamp()}`;
+  lg(`<span class="a">  LEDGER</span> validating transaction…`);
+  lg(`<span class="g">  ✓ debits ${money(dr)} = credits ${money(cr)} · balanced</span>`);
+  lg(`<span class="g">  ✓ ${id} posted · unique reference · idempotency key checked</span>`);
+  lg(`<span class="g">  ✓ receipt RCP-${seq} issued · member statement updated</span>`);
+  lg(`<span class="t">  → credit score queued for recalculation (module 6)</span>`);
+  const d=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  const nm=member.split(' ');
+  txs.unshift([id,d,mcode,`${L[code]} · ${nm[0][0]}. ${nm[1]||''}`,'1010 Mobile Money',acct,money(dr),'Posted']);
+  last={id,acct,amt:dr,mcode};renderTx();
+}
+function reverseLast(){
+  if(!last){lg(`<span class="w">  ⚠ Nothing posted in this session to reverse.</span>`);return;}
+  seq++;const id='TXN-2026-'+String(seq).padStart(5,'0');
+  lg(`<span class="t">[${stamp()}] // REVERSE ${last.id}</span>`);
+  lg(`<span class="a">  LEDGER</span> reason required: "posted against the wrong member"`);
+  lg(`<span class="g">  ✓ ${id} written as a mirror entry — ${last.id} is NOT deleted</span>`);
+  lg(`<span class="g">  ✓ both entries remain visible; net effect zero; audit trail intact</span>`);
+  const d=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  txs.unshift([id,d,last.mcode,`Reversal of ${last.id} · reason recorded`,last.acct,'1010 Mobile Money',money(last.amt),'Reversal']);
+  renderTx();
+  jeId.textContent=id;jeStatus.textContent='Reversal';jeStatus.className='pill b-warn';
+  jeDesc.textContent=`Reversal of ${last.id} · reason: posted against the wrong member`;
+  jeLines.innerHTML=`<div class="je-line"><span class="dc dr">Dr</span><span class="acct">${last.acct}</span><span class="amt">${money(last.amt)}</span></div>
+    <div class="je-line" style="animation-delay:.1s"><span class="dc cr">Cr</span><span class="acct">1010 · Mobile Money Wallet</span><span class="amt">${money(last.amt)}</span></div>`;
+  jeCheck.className='je-check';jeBal.textContent='✓ Debits = Credits';jeBal.style.color='var(--ok)';
+  jeAudit.textContent='Original transaction preserved. Reversals never delete history.';
+  last=null;
+}
+document.getElementById('jeLines').innerHTML=`
+  <div class="je-line"><span class="dc dr">Dr</span><span class="acct">1010 · Mobile Money Wallet</span><span class="amt">2,500.00</span></div>
+  <div class="je-line"><span class="dc cr">Cr</span><span class="acct">3010 · Member Contributions</span><span class="amt">2,500.00</span></div>`;
+
+/* ============ LOANS ============ */
+const loans=[
+  ['LN-2026-0042','Grace Njeri','Chama','Stock purchase','KSh 45,000','—','Under review'],
+  ['LN-2026-0040','A. Wanjiku','SACCO','Development','KSh 220,000','KSh 198,400','Repaying'],
+  ['LN-2026-0038','Brian Otieno','Chama','Boda boda purchase','KSh 90,000','KSh 73,000','Repaying'],
+  ['LN-2026-0035','Mwangaza Eco Foods','Business','Working capital','KSh 150,000','KSh 118,000','Repaying'],
+  ['LN-2026-0031','Fatuma Hassan','Chama','School fees','KSh 30,000','KSh 30,000','Disbursed'],
+  ['LN-2025-0021','David Kimani','Chama','Medical','KSh 15,000','KSh 6,400','Overdue'],
+  ['LN-2025-0014','Lucy Achieng','Chama','Stock purchase','KSh 20,000','—','Completed']
+];
+document.getElementById('loanRows').innerHTML=loans.map(l=>{
+  const c=l[6]==='Overdue'?'b-bad':l[6]==='Completed'?'b-ink':l[6]==='Under review'?'b-warn':'b-good';
+  return `<tr><td style="font-family:'JetBrains Mono';font-size:.75rem">${l[0]}</td><td><b>${l[1]}</b></td>
+    <td><span class="pill b-ink">${l[2]}</span></td><td>${l[3]}</td><td>${l[4]}</td><td>${l[5]}</td>
+    <td><span class="pill ${c}">${l[6]}</span></td></tr>`;
+}).join('');
+const lcon=document.getElementById('loanConsole');let lrun=false,lsteps=null;
+function ll(h){const d=document.createElement('div');d.innerHTML=h;lcon.appendChild(d);lcon.scrollTop=lcon.scrollHeight;}
+function ls(k,s){if(!lsteps)lsteps=document.querySelectorAll('#loanSteps .step');
+  lsteps.forEach(a=>{if(a.dataset.k===k){a.classList.remove('active','done');a.classList.add(s);}});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function runLoan(){
+  if(lrun)return;lrun=true;
+  lsteps=document.querySelectorAll('#loanSteps .step');
+  const b=document.getElementById('loanBtn');b.textContent='● running…';b.disabled=true;
+  lcon.innerHTML='';lsteps.forEach(a=>a.classList.remove('active','done'));
+  ll(`<span class="t">[${stamp()}] // LN-2026-0042 · Grace Njeri · KSh 45,000 · stock purchase</span>`);await wait(400);
+  ls('apply','active');ll(`<span class="a">APPLY</span> purpose, amount, guarantors and documents submitted…`);await wait(780);
+  ll(`<span class="g">  ✓ full cost shown before submission: fee KSh 450 · 1.5%/mo reducing · total KSh 47,812</span>`);
+  ll(`<span class="g">  ✓ terms accepted · 2 guarantors consented · trade licence uploaded</span>`);ls('apply','done');await wait(520);
+  ls('check','active');ll(`<span class="a">SCORE CHECK</span> module 6 called across all four worlds…`);await wait(820);
+  ll(`<span class="g">  ✓ chama contributions 68/70 · SACCO savings KSh 96,400 · business income steady</span>`);
+  ll(`<span class="g">  ✓ credit score 742/1000 (Good) · above this product's threshold of 650</span>`);
+  ll(`<span class="w">  ⚠ amount exceeds KSh 10,000 auto-approval ceiling → committee review required</span>`);ls('check','done');await wait(520);
+  ls('decide','active');ll(`<span class="a">DECIDE</span> committee reviewing…`);await wait(720);
+  ll(`<span class="w">  ⚠ written reason is mandatory — decision cannot be saved without one</span>`);await wait(600);
+  ll(`<span class="g">  ✓ APPROVED · reason: "consistent 5-year record, both prior loans cleared early"</span>`);ls('decide','done');await wait(520);
+  ls('disburse','active');ll(`<span class="a">DISBURSE</span> treasurer initiating payout…`);await wait(680);
+  ll(`<span class="x">  ⛔ MAKER-CHECKER: approver and disburser cannot be the same officer</span>`);await wait(880);
+  ll(`<span class="g">  ✓ second authoriser (P. Odhiambo) countersigned · idempotency key issued</span>`);
+  ll(`<span class="g">  ✓ transaction: Dr 1210 Loans Receivable 45,000.00 / Cr 1010 Mobile Money 45,000.00</span>`);
+  ll(`<span class="g">  ✓ balanced · restricted welfare fund untouched</span>`);ls('disburse','done');await wait(520);
+  ls('repay','active');ll(`<span class="a">REPAY</span> schedule generated · 6 instalments from 1 Sep 2026…`);await wait(740);
+  ll(`<span class="g">  ✓ reminders scheduled 3 days before each due date</span>`);
+  ll(`<span class="g">  ✓ arrears visible to the whole group · restructure available under group policy</span>`);ls('repay','done');await wait(380);
+  ll(`<span class="t">[${stamp()}] // complete · every stage attributed, reasoned and logged.</span>`);
+  b.textContent='▶ Run the loan decision';b.disabled=false;lrun=false;
+}
+function resetLoan(){lcon.innerHTML='<span class="t">// Loan workflow ready. Press Run.</span>';
+  if(lsteps)lsteps.forEach(a=>a.classList.remove('active','done'));}
+
+/* ============ BUSINESS / MARKETPLACE ============ */
+const cats=[
+  {k:'all',e:'🧭',n:'All listings'},{k:'retail',e:'🏪',n:'Retail'},{k:'agri',e:'🌾',n:'Agriculture'},
+  {k:'bead',e:'📿',n:'Beadwork & crafts'},{k:'elec',e:'⚡',n:'Electrical & solar'},
+  {k:'plumb',e:'🚰',n:'Plumbing & water'},{k:'waste',e:'♻️',n:'Waste & sanitation'},
+  {k:'build',e:'🧱',n:'Construction'},{k:'trans',e:'🛵',n:'Transport'},{k:'serv',e:'💼',n:'Professional'}
+];
+const listings=[
+  {c:'retail',e:'🌽',t:'Maize flour 2kg — wholesale carton of 12',p:'KSh 1,560',u:'per carton',s:'Bidii Traders Chama',l:'Kawangware, Nairobi',v:'Permit verified',r:'4.8 · 62 orders',ty:'PRODUCT'},
+  {c:'retail',e:'🧼',t:'Laundry soap — carton of 30 bars',p:'KSh 2,100',u:'per carton',s:'Mama Zawadi Stores',l:'Kisumu',v:'ID verified',r:'4.6 · 38 orders',ty:'PRODUCT'},
+  {c:'agri',e:'🌱',t:'Certified hybrid maize seed, 2kg',p:'KSh 850',u:'per pack',s:'Kitale Agro Group',l:'Kitale, Trans Nzoia',v:'Permit verified',r:'4.9 · 140 orders',ty:'PRODUCT'},
+  {c:'agri',e:'🐓',t:'Day-old kienyeji chicks — min. 50',p:'KSh 100',u:'each',s:'Thika Poultry Chama',l:'Thika, Kiambu',v:'Permit verified',r:'4.7 · 88 orders',ty:'PRODUCT'},
+  {c:'agri',e:'🚜',t:'Ploughing and harrowing — tractor hire',p:'KSh 3,500',u:'per acre',s:'Narok Farm Services',l:'Narok',v:'ID verified',r:'4.5 · 26 jobs',ty:'SERVICE'},
+  {c:'bead',e:'📿',t:'Maasai beaded necklace — handmade',p:'KSh 1,200',u:'each',s:"Naserian Women's Group",l:'Talek, Narok',v:'Permit verified',r:'5.0 · 210 orders',ty:'PRODUCT'},
+  {c:'bead',e:'👡',t:'Beaded leather sandals — custom sizes',p:'KSh 2,500',u:'per pair',s:'Kajiado Craft Collective',l:'Kajiado',v:'Permit verified',r:'4.8 · 74 orders',ty:'PRODUCT'},
+  {c:'bead',e:'🧺',t:'Sisal kiondo basket — bulk to lodges',p:'KSh 1,800',u:'each, min. 20',s:'Machakos Weavers',l:'Machakos',v:'ID verified',r:'4.7 · 44 orders',ty:'PRODUCT'},
+  {c:'elec',e:'⚡',t:'Full house wiring — two-bedroom',p:'KSh 25,000',u:'per unit',s:'Juma Electricals',l:'Nairobi & environs',v:'Licensed trade',r:'4.9 · 51 jobs',ty:'SERVICE'},
+  {c:'elec',e:'📹',t:'CCTV installation — four-camera kit',p:'KSh 32,000',u:'installed',s:'SafeView Systems',l:'Nakuru',v:'Licensed trade',r:'4.6 · 33 jobs',ty:'SERVICE'},
+  {c:'elec',e:'☀️',t:'200W solar home system with battery',p:'KSh 45,000',u:'installed',s:'Kitui Solar Youth Group',l:'Kitui',v:'Permit verified',r:'4.8 · 67 jobs',ty:'SERVICE'},
+  {c:'plumb',e:'🔧',t:'Emergency leak and burst pipe repair',p:'KSh 1,500',u:'callout · 24hr',s:'Mwangi Plumbing',l:'Nairobi',v:'Licensed trade',r:'4.7 · 190 jobs',ty:'SERVICE'},
+  {c:'plumb',e:'🛢️',t:'5,000L water tank — supply and mounting',p:'KSh 46,000',u:'fitted',s:'Rift Water Solutions',l:'Nakuru',v:'ID verified',r:'4.5 · 29 jobs',ty:'SERVICE'},
+  {c:'plumb',e:'🚚',t:'Water delivery — 10,000L bowser',p:'KSh 6,000',u:'per trip',s:'Machakos Water Chama',l:'Machakos',v:'Permit verified',r:'4.6 · 118 trips',ty:'SERVICE'},
+  {c:'waste',e:'♻️',t:'Household waste collection — twice weekly',p:'KSh 500',u:'per month',s:'Safi Youth Group',l:'Ruiru, Kiambu',v:'Permit verified',r:'4.9 · 340 households',ty:'SERVICE'},
+  {c:'waste',e:'🚽',t:'Exhauster services — septic emptying',p:'KSh 8,000',u:'per trip',s:'CleanFlow Sanitation',l:'Nakuru',v:'Licensed trade',r:'4.4 · 76 jobs',ty:'SERVICE'},
+  {c:'waste',e:'🧴',t:'PET plastic buying — collected at source',p:'KSh 25',u:'per kg',s:'Kisumu Recyclers Chama',l:'Kisumu',v:'ID verified',r:'4.7 · 12t collected',ty:'SERVICE'},
+  {c:'waste',e:'🌿',t:'Organic waste composting for farms',p:'KSh 3,000',u:'per tonne',s:'Nyeri Green Group',l:'Nyeri',v:'Permit verified',r:'4.8 · 41 farms',ty:'SERVICE'},
+  {c:'build',e:'🧱',t:'Masonry — plastering per square metre',p:'KSh 350',u:'per m²',s:'Kiambu Fundi Collective',l:'Kiambu',v:'ID verified',r:'4.5 · 63 jobs',ty:'SERVICE'},
+  {c:'build',e:'🪟',t:'Metal door and window fabrication',p:'KSh 12,000',u:'per door',s:'Otieno Metalworks',l:'Kisumu',v:'Permit verified',r:'4.6 · 88 jobs',ty:'SERVICE'},
+  {c:'trans',e:'🛵',t:'Boda boda parcel delivery within town',p:'KSh 200',u:'per delivery',s:'Nakuru Riders SACCO',l:'Nakuru',v:'Permit verified',r:'4.8 · 1,240 trips',ty:'SERVICE'},
+  {c:'trans',e:'🚛',t:'Seven-tonne lorry — produce haulage',p:'KSh 28,000',u:'Nairobi–Kisumu',s:'Rift Haulage Group',l:'Countrywide',v:'Permit verified',r:'4.7 · 96 trips',ty:'SERVICE'},
+  {c:'serv',e:'📊',t:'Monthly bookkeeping for small businesses',p:'KSh 5,000',u:'per month',s:'Sahihi Books',l:'Remote, countrywide',v:'Permit verified',r:'4.9 · 74 clients',ty:'SERVICE'},
+  {c:'serv',e:'🧾',t:'KRA returns filing — individual',p:'KSh 1,500',u:'per return',s:'Sahihi Books',l:'Remote, countrywide',v:'Permit verified',r:'4.9 · 310 returns',ty:'SERVICE'}
+];
+let activeCat='all';
+function renderCats(){
+  document.getElementById('cats').innerHTML=cats.map(c=>{
+    const n=c.k==='all'?listings.length:listings.filter(l=>l.c===c.k).length;
+    return `<button class="cat ${activeCat===c.k?'on':''}" data-act="filterCat" data-arg="${c.k}">
+      <div class="ce">${c.e}</div><b>${c.n}</b><span>${n} listing${n===1?'':'s'}</span></button>`;}).join('');
+}
+function renderListings(){
+  const rows=activeCat==='all'?listings:listings.filter(l=>l.c===activeCat);
+  document.getElementById('sokoCount').textContent=`${cats.find(c=>c.k===activeCat).n} — ${rows.length} listing${rows.length===1?'':'s'}`;
+  document.getElementById('listings').innerHTML=rows.map(l=>`
+    <div class="listing"><div class="lem">${l.e}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+          <b style="font-size:.87rem;line-height:1.35">${l.t}</b>
+          <span class="pill ${l.ty==='SERVICE'?'b-teal':'b-gold'}" style="flex-shrink:0">${l.ty}</span></div>
+        <div style="display:flex;gap:8px;align-items:baseline;margin-top:5px">
+          <span class="price">${l.p}</span><span class="tiny">${l.u}</span></div>
+        <div class="tiny" style="margin-top:5px">${l.s} · ${l.l}</div>
+        <div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="pill ${l.v==='Licensed trade'?'b-good':l.v==='Permit verified'?'b-good':'b-ink'}">${l.v}</span>
+          <span class="tiny">★ ${l.r}</span></div>
+        <button class="btn btn-o" style="margin-top:10px;padding:7px 13px;font-size:.75rem" data-act="enquire" data-arg="${l.t}">Send inquiry</button>
+      </div></div>`).join('');
+}
+function filterCat(k){activeCat=k;renderCats();renderListings();}
+function enquire(t){
+  alert('Inquiry drafted\n\n"'+t+'"\n\nIn the full product this opens a message thread inside the app, records the inquiry against both parties, and lets the seller respond with a quote.\n\nThere is no checkout or payment in this prototype — buyer and seller agree and settle the way they already do.');
+}
+renderCats();renderListings();
+
+/* ============ GOVERNMENT ============ */
+const programmes=[
+  ['Hustler Fund','Continuous','Individuals and micro businesses'],
+  ['Nyota Fund','Cohort intake','Young entrepreneurs and hustlers'],
+  ['Youth Enterprise Development Fund','Rolling','Youth-owned enterprises'],
+  ['Women Enterprise Fund','Rolling','Women-owned businesses and groups'],
+  ['Uwezo Fund','Constituency cycles','Youth, women and PWD groups'],
+  ['AGPO opportunities','Continuous registration','Youth, women and PWD suppliers']
+];
+document.getElementById('progList').innerHTML=programmes.map(p=>`
+  <div style="padding:9px 0;border-bottom:1px solid var(--line-2)">
+    <b style="font-size:.82rem">${p[0]}</b><div class="tiny" style="margin-top:2px">${p[1]} · ${p[2]}</div></div>`).join('')+
+  `<p class="tiny" style="margin-top:11px">Programme details are maintained by administrators without code changes, each with
+   a last-reviewed date and a link to the official portal.</p>`;
+
+const questions=[
+  {q:'Is the business or group registered in Kenya?',why:'Almost every public programme requires a registration certificate or group number.',o:['Yes, registered','Registered but expired','Not yet registered']},
+  {q:'How long has it been operating?',why:'Some funds require a trading history; others are specifically for start-ups.',o:['Under 1 year','1–3 years','Over 3 years']},
+  {q:'Who owns or leads it?',why:'Youth, women and PWD ownership unlocks specific reserved windows including AGPO.',o:['Youth-led (18–34)','Women-led','Neither / mixed']},
+  {q:'Do you have a KRA PIN and a current tax compliance certificate?',why:'Compliance documents are the single most common reason applications are rejected.',o:['Both, current','PIN only','Neither']},
+  {q:'Can you show financial records for the last 6 months?',why:'A statement or ledger demonstrates the business is real and trading.',o:['Yes, on this platform','Yes, elsewhere','No records yet']}
+];
+let qi=0,answers=[];
+function renderQ(){
+  document.getElementById('qProg').style.width=(qi/questions.length*100)+'%';
+  if(qi>=questions.length){renderResult();return;}
+  const q=questions[qi];
+  document.getElementById('qArea').innerHTML=`
+    <div class="tiny" style="letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-dp)">Question ${qi+1} of ${questions.length}</div>
+    <h3 style="font-size:1.12rem;margin:8px 0 8px">${q.q}</h3>
+    <div class="framework" style="margin-bottom:4px"><b>Why we ask</b><div class="tiny">${q.why}</div></div>
+    <div class="qopts">${q.o.map((o,i)=>`<button class="btn btn-o" data-act="answerQ" data-arg="${i}">${o}</button>`).join('')}</div>
+    ${qi>0?'<button class="btn btn-o" style="margin-top:14px;padding:7px 13px;font-size:.75rem" data-act="backQ">← Back</button>':''}`;
+}
+function answerQ(i){answers[qi]=+i;qi++;renderQ();}
+function backQ(){if(qi>0){qi--;renderQ();}}
+function renderResult(){
+  document.getElementById('qProg').style.width='100%';
+  const s=answers.reduce((a,v)=>a+(v===0?2:v===1?1:0),0);
+  let verdict,cls,body;
+  if(s>=8){verdict='Likely eligible';cls='b-good';body='Your registration, ownership profile and records line up with several open programmes. Nothing here is a guarantee — the awarding body decides.';}
+  else if(s>=5){verdict='May be eligible';cls='b-warn';body='You meet the core requirements but some documents are missing or out of date. Fixing those is usually faster than finding a different programme.';}
+  else{verdict='More information needed';cls='b-ink';body='We do not have enough to assess this yet, and we will not guess. Registration and compliance documents are the place to start — neither is expensive, and both unlock most windows.';}
+  const gaps=[];
+  if(answers[0]!==0)gaps.push('Registration certificate — renew or complete registration');
+  if(answers[3]!==0)gaps.push('KRA PIN and a current tax compliance certificate');
+  if(answers[4]===2)gaps.push('Six months of financial records — start recording transactions on this platform');
+  if(answers[1]===0)gaps.push('Trading history under one year — target start-up windows such as Nyota or Hustler Fund');
+  document.getElementById('qArea').innerHTML=`
+    <span class="pill ${cls}" style="font-size:.78rem;padding:5px 13px">${verdict}</span>
+    <h3 style="font-size:1.16rem;margin:12px 0 8px">Here is where you stand</h3>
+    <p class="muted">${body}</p>
+    ${gaps.length?`<h4 style="font-size:.9rem;margin:15px 0 8px">What is still missing</h4>
+      <div>${gaps.map(g=>`<div class="framework" style="margin-bottom:8px"><div class="tiny">${g}</div></div>`).join('')}</div>`:''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:15px">
+      <button class="btn btn-p" data-act="restartQ">Start again</button>
+      <button class="btn btn-o" data-act="go" data-arg="ledger">Start building records →</button></div>
+    <p class="tiny" style="margin-top:14px"><b>This is guidance, not a decision.</b> Eligibility is determined solely by the
+    awarding institution. The system never guarantees approval and does not submit applications.</p>`;
+}
+function restartQ(){qi=0;answers=[];renderQ();}
+renderQ();
+
+const checklist=[['Certificate of registration','done'],['KRA PIN certificate','done'],['Tax compliance certificate','done'],
+  ['Six months of financial records','done'],['Business permit (county)','miss'],['Two years of audited accounts','miss'],
+  ['Group constitution','done'],['Bank or SACCO statement','miss']];
+document.getElementById('checklist').innerHTML=checklist.map(c=>`
+  <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2)">
+    <span style="font-size:1rem">${c[1]==='done'?'✅':'⬜'}</span>
+    <span style="flex:1;font-size:.84rem;${c[1]==='miss'?'color:var(--muted)':''}">${c[0]}</span>
+    <span class="pill ${c[1]==='done'?'b-good':'b-ink'}">${c[1]==='done'?'On file':'Outstanding'}</span></div>`).join('');
+
+/* ============ CREDIT SCORE (0–1000, seven factors) ============ */
+const indicators=[
+  {id:'repay',e:'🔁',label:'Loan repayment history',weight:25,src:'Module 7',low:'Frequently late',high:'Always on or before time'},
+  {id:'save',e:'💰',label:'Savings history',weight:20,src:'Module 8',low:'Irregular',high:'Every cycle, on time'},
+  {id:'income',e:'📊',label:'Income consistency',weight:15,src:'Module 4',low:'Volatile',high:'Steady across seasons'},
+  {id:'exist',e:'⚖️',label:'Existing loans',weight:10,src:'Module 7',low:'Heavily borrowed',high:'Little or no exposure'},
+  {id:'biz',e:'🏪',label:'Business performance',weight:10,src:'Module 4',low:'Declining',high:'Growing and profitable'},
+  {id:'chama',e:'👥',label:'Chama contributions',weight:10,src:'Module 2',low:'Often missed',high:'Complete record'},
+  {id:'sacco',e:'🏦',label:'SACCO savings',weight:10,src:'Module 3',low:'Minimal',high:'Strong and growing'}
+];
+const iv={};indicators.forEach(i=>iv[i.id]=72);
+const BANDS=[['Poor',0,499,'#F7E4DF','#B3402C'],['Fair',500,649,'var(--gold-soft)','#C07A12'],
+  ['Good',650,799,'var(--mint-soft)','#1E7F5C'],['Excellent',800,1000,'var(--teal)','#fff']];
+function renderInd(){
+  document.getElementById('indicators').innerHTML=indicators.map(i=>`
+    <div class="ind">
+      <div class="ind-head">
+        <div class="label"><span>${i.e}</span>${i.label}</div>
+        <span class="wpill">${i.weight}% · ${i.src}</span></div>
+      <input type="range" min="0" max="100" value="${iv[i.id]}" data-ind="${i.id}" aria-label="${i.label}">
+      <div class="scale"><span>${i.low}</span><span>${i.high}</span></div>
+      <div class="contrib" id="cb-${i.id}"></div></div>`).join('');
+  document.querySelectorAll('#indicators input[type=range]').forEach(r=>{
+    r.addEventListener('input',()=>{iv[r.dataset.ind]=+r.value;recalc();});});
+  recalc();
+}
+function recalc(){
+  let tot=0,w=0;
+  indicators.forEach(i=>{tot+=iv[i.id]*i.weight;w+=i.weight;
+    const c=document.getElementById('cb-'+i.id);
+    if(c)c.textContent=`Contributing ${Math.round(iv[i.id]*i.weight/100*10)} of ${i.weight*10} points`;});
+  const s=Math.round(tot/w*10);
+  const arc=document.getElementById('scoreArc');
+  arc.style.strokeDashoffset=452*(1-s/1000);
+  arc.style.stroke=s>=800?'#4FC3A1':s>=650?'#0E6E5C':s>=500?'#E9A63B':'#B3402C';
+  document.getElementById('scoreNum').textContent=s;
+  const band=BANDS.slice().reverse().find(b=>s>=b[1]);
+  document.getElementById('scoreLevel').textContent=band[0];
+  document.getElementById('bands').innerHTML=BANDS.map(b=>`
+    <div class="band ${b[0]===band[0]?'on':''}" style="background:${b[3]};color:${b[4]}">
+      <b>${b[0]}</b>${b[1]===800?'800 – 1000':b[1]===0?'Below 500':b[1]+' – '+b[2]}</div>`).join('');
+  const cls=s>=800?'b-good':s>=650?'b-teal':s>=500?'b-warn':'b-bad';
+  document.getElementById('scoreVerdict').innerHTML=
+    `<span class="pill ${cls}" style="font-size:.74rem;padding:4px 12px">${band[0]} · auto-approval ${s>=650?'available under KSh 10,000':'not available'}</span>`;
+  const weak=indicators.reduce((m,i)=>iv[i.id]<iv[m.id]?i:m,indicators[0]);
+  const gain=Math.round((100-iv[weak.id])*weak.weight/100*10);
+  const tips={repay:'clear the current instalment before its due date — early repayment is recorded.',
+    save:'deposit on the agreed date each cycle, even a smaller amount recorded on time.',
+    income:'record business income through the platform so the pattern becomes visible.',
+    exist:'clear one loan before taking another; concurrent loans reduce this factor.',
+    biz:'keep listing and recording sales — growth and margin both count here.',
+    chama:'never miss a monthly contribution; consistency matters more than amount.',
+    sacco:'add to ordinary savings or open a fixed deposit — both raise this factor.'};
+  document.getElementById('scoreAdvice').innerHTML=
+    `<b>Biggest single gain:</b> ${weak.label.toLowerCase()} is your lowest factor, drawn from ${weak.src}. Bringing it to
+     full would add up to ${gain} points.<br><br><b>What that means in practice:</b> ${tips[weak.id]}`;
+}
+function dispute(){
+  document.getElementById('disputeMsg').innerHTML=
+    `<div class="framework" style="margin-top:11px"><b>Dispute DS-2026-0007 raised</b>
+      <div class="tiny">Factor: chama contributions. Your claim: a March contribution was paid in cash and not recorded.
+      Routed to the chama treasurer with a 5-working-day response window. The score is flagged as under review — it is not
+      frozen, and you are not penalised while it is open.</div></div>`;
+}
+renderInd();
+
+/* ============ ARCHITECTURE ============ */
+const tables=[
+  ['USERS','identity, contact, verification',1],['CHAMAS','group registration',0],['CHAMA_MEMBERS','membership + role',0],
+  ['SACCOS','society registration',0],['BUSINESSES','profile, permit, media',0],['SAVINGS','deposits and goals',0],
+  ['LOANS','application to closure',1],['LOAN_REPAYMENTS','instalments received',0],['CREDIT_SCORES','score + version',0],
+  ['GOVERNMENT_SERVICES','programme catalogue',0],['GOV_APPLICATIONS','per-user tracking',0],
+  ['TRANSACTIONS','every money movement',1],['PAYMENTS','payment attempts',0],['NOTIFICATIONS','delivery + state',0]
+];
+document.getElementById('erd').innerHTML=tables.map(t=>
+  `<div class="tbl ${t[2]?'core':''}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const rels=[
+  ['USERS → CREDIT_SCORES','1 : 1','One current score per user, with full version history retained.'],
+  ['USERS → SAVINGS','1 : N','One user holds many savings records across chama, SACCO and personal goals.'],
+  ['USERS → LOANS','1 : N','A user may hold several loans at once, from different sources.'],
+  ['LOANS → LOAN_REPAYMENTS','1 : N','Each loan has many instalments, each posted as a transaction.'],
+  ['USERS → CHAMA_MEMBERS → CHAMAS','N : M','A user belongs to many chamas; a chama has many members.'],
+  ['TRANSACTIONS → PAYMENTS','1 : N','One transaction may involve several payment attempts before it succeeds.'],
+  ['USERS → GOV_APPLICATIONS → GOVERNMENT_SERVICES','N : M','A user applies to many programmes; a programme receives many applicants.']
+];
+document.getElementById('relRows').innerHTML=rels.map(r=>
+  `<tr><td style="font-family:'JetBrains Mono';font-size:.75rem">${r[0]}</td><td><b>${r[1]}</b></td><td class="tiny">${r[2]}</td></tr>`).join('');
+
+/* ============ MARKET ============ */
+const fsteps=[
+  ['Chamas in Kenya (published estimate)','300,000',100],
+  ['In counties with high mobile-money and smartphone use','186,000',62],
+  ['With at least one office-bearer using a smartphone','122,000',41],
+  ['Meeting at least monthly with recorded contributions','98,000',33],
+  ['With a concrete reason to formalise (loan, funding, dispute)','90,000',30]
+];
+document.getElementById('funnelSteps').innerHTML=fsteps.map((f,i)=>`
+  <div class="mrow"><div class="mlab" style="width:auto;flex:1;font-size:.78rem;color:var(--text)">${i+1}. ${f[0]}</div>
+    <div class="mtrack" style="max-width:230px"><div class="mfill" style="width:${f[2]}%;background:${i===4?'var(--gold)':'var(--teal)'}"></div></div>
+    <div class="mval">${f[1]}</div></div>`).join('')+
+  `<p class="tiny" style="margin-top:10px">Text summary: five successive filters reduce 300,000 chamas to a serviceable market
+   of roughly 90,000 groups, about 30% of the total.</p>`;
+const growth=[['Year 1',250],['Year 2',1200],['Year 3',4500],['Year 4',7800],['Year 5',12000]];
+document.getElementById('growthChart').innerHTML=growth.map(g=>`
+  <div class="mrow"><div class="mlab">${g[0]}</div>
+    <div class="mtrack"><div class="mfill" style="width:${g[1]/12000*100}%;background:${g[0]==='Year 3'?'var(--gold)':'var(--teal)'}"></div></div>
+    <div class="mval">${g[1].toLocaleString()}</div></div>`).join('')+
+  `<p class="tiny" style="margin-top:8px">Text summary: 250 groups in Year 1 growing to 12,000 by Year 5. Year 3, highlighted,
+   is the 4,500-group target used throughout this model.</p>`;
+const revenue=[
+  ['Institutional deployments','SACCOs, NGOs, county programmes','KSh 19.4M','46%'],
+  ['Business promotion tools','Verified businesses in module 4','KSh 9.7M','23%'],
+  ['Training and onboarding','Partner organisations and cooperatives','KSh 6.3M','15%'],
+  ['Integration and API services','Financial and development partners','KSh 4.2M','10%'],
+  ['Programme dashboards','Development partners','KSh 2.4M','6%']
+];
+document.getElementById('revRows').innerHTML=revenue.map(r=>
+  `<tr><td><b>${r[0]}</b></td><td class="tiny">${r[1]}</td><td style="font-family:'JetBrains Mono';font-weight:600">${r[2]}</td><td>${r[3]}</td></tr>`
+).join('')+`<tr style="background:var(--mint-soft)"><td><b>Total</b></td>
+  <td class="tiny">Members are never charged for core chama or SACCO management</td>
+  <td style="font-family:'JetBrains Mono';font-weight:700">KSh 42.0M</td><td><b>100%</b></td></tr>`;
+const comp=[
+  ['Group governance and voting',1,1,0,0],
+  ['Regulated SACCO records and statements',0,1,0,0],
+  ['Double-entry ledger across all sources',0,0,0,0],
+  ['Business marketplace and visibility',0,0,0,0],
+  ['Government funding readiness',0,0,0,0],
+  ['One score from chama + SACCO + business',0,0,0,0]
+];
+const dot=v=>v?'<span style="color:var(--mint);font-size:1.05rem">●</span>':'<span style="color:#C3D3CE">—</span>';
+document.getElementById('compRows').innerHTML=comp.map(c=>
+  `<tr><td>${c[0]}</td><td>${dot(c[1])}</td><td>${dot(c[2])}</td><td>${dot(c[3])}</td><td>${dot(c[4])}</td>
+   <td style="background:var(--mint-soft)"><span style="color:var(--teal);font-size:1.15rem">●</span></td></tr>`).join('');
+const tierInfo={
+  tam:{t:'TAM — how it is built',b:'300,000 chamas × an average 22 members = roughly 6.6 million memberships, holding an estimated KSh 300 billion in assets. Alongside them sit 7.4 million MSMEs, of which about 5.84 million are unlicensed, plus the registered SACCO sector. Sources: Kenya Association of Investment Groups and the Ministry of Co-operatives for chamas; KNBS MSME Survey for enterprises. Both are published figures, and both are dated — treat them as conservative.'},
+  sam:{t:'SAM — why these are the first customers',b:'Roughly 90,000 groups sit in counties with high mobile-money and smartphone adoption, meet at least monthly, keep some form of contribution record, and have a concrete trigger to formalise — a loan they want, a funding window they missed, or a dispute they could not settle. They are reachable through cooperative officers, county departments, NGOs and SACCOs who already convene them, which makes acquisition a partnership problem rather than an advertising budget.'},
+  som:{t:'SOM — what we can actually win',b:'Year 1: 250 groups in one county cluster. Year 2: 1,200 across three counties. Year 3: 4,500 with a SACCO partnership in place. Year 5: 12,000. Assumptions: each county partnership yields 60–140 groups in its first year, 78% of groups remain active annually, and average group size holds at 22 members. These are our own projections, not published data, and they are the numbers most worth challenging.'}
+};
+function showTier(k){const i=tierInfo[k];
+  document.getElementById('tierDetail').innerHTML=`<div class="card tint" style="margin-top:12px">
+    <h4 style="margin-bottom:7px">${i.t}</h4><p class="muted">${i.b}</p></div>`;}
+showTier('tam');
+
+/* ============ ADMIN ============ */
+const risks=[
+  ['Low digital literacy','Simple interface, local languages, group training sessions during onboarding'],
+  ['Poor connectivity','Offline capture with sync on reconnection, plus USSD and SMS fallback'],
+  ['Cyber security risks','Encryption in transit and at rest, two-factor authentication, audits and monitoring'],
+  ['Loan defaults','Credit scoring, guarantors, staged limits that grow with behaviour, and reminders before due dates'],
+  ['Government API access','Guided redirects to official portals first; formal partnerships pursued later'],
+  ['Regulation and licensing','Early engagement with regulators; lending only through licensed partners'],
+  ['Trust in a new custodian','Groups own and can export their data; nothing is sold; the audit trail is visible to members']
+];
+document.getElementById('riskRows').innerHTML=risks.map(r=>
+  `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+const audit=[
+  ['09:41','J. Mutiso (Treasurer)','Posted transaction','TXN-2026-00418','Monthly contribution received in cash at meeting'],
+  ['09:38','P. Odhiambo (Chair)','Countersigned disbursement','LN-2026-0031','Second authoriser required above KSh 25,000'],
+  ['09:12','Committee','Recorded decision','LN-2026-0042','Consistent 5-year record, guarantors clear'],
+  ['08:55','J. Mutiso (Treasurer)','Reversed transaction','TXN-2026-00411','Posted against the wrong member'],
+  ['08:30','System','Flagged arrears','D. Kimani','Instalment 14 days overdue — member contacted'],
+  ['08:02','A. Wanjiku (Member)','Raised dispute','DS-2026-0007','March contribution paid in cash, not recorded'],
+  ['07:45','Administrator','Approved organisation','Fanaka SACCO','Registration CS/12847 verified against certificate']
+];
+document.getElementById('auditRows').innerHTML=audit.map(a=>
+  `<tr><td style="font-family:'JetBrains Mono';font-size:.75rem">${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td>
+   <td style="font-family:'JetBrains Mono';font-size:.75rem">${a[3]}</td><td class="tiny">${a[4]}</td></tr>`).join('');
+
+/* ============ CHATBOT ============ */
+const chatEl=document.getElementById('chat'),cbody=document.getElementById('chatBody');
+let started=false;
+function toggleChat(){
+  chatEl.classList.toggle('on');
+  if(chatEl.classList.contains('on')&&!started){
+    started=true;
+    bot(`Habari! I'm <b>Rafiki</b>, the financial assistant inside the Cooperative FinTech System. I can explain how your chama or SACCO money works, what a loan will really cost, or why your credit score moved.<br><br>I answer in English or Kiswahili. Ask me anything, or tap a suggestion.`);
+    sug(['What is my credit score built from?','What will a KSh 45,000 loan cost?','Chama or SACCO — which?','Eleza kwa Kiswahili','Am I ready for a government fund?']);
+    document.getElementById('chatInput').focus();
+  }
+}
+function bot(h){const d=document.createElement('div');d.className='msg bot';d.innerHTML=h;cbody.appendChild(d);cbody.scrollTop=cbody.scrollHeight;}
+function me(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;cbody.appendChild(d);cbody.scrollTop=cbody.scrollHeight;}
+function sug(l){document.getElementById('chatSug').innerHTML=l.map(s=>`<button data-act="quickAsk" data-arg="${s.replace(/"/g,'&quot;')}">${s}</button>`).join('');}
+function typing(on){let t=document.getElementById('typingEl');
+  if(on&&!t){t=document.createElement('div');t.id='typingEl';t.className='typing';t.innerHTML='<i></i><i></i><i></i>';cbody.appendChild(t);cbody.scrollTop=cbody.scrollHeight;}
+  if(!on&&t)t.remove();}
+const KB=[
+  {k:['score','credit score','built from','factors','improve','raise'],
+   a:`<b>Your score runs 0 to 1000 and is built from seven weighted factors:</b><br><br>Loan repayment history — 25%<br>Savings history — 20%<br>Income consistency — 15%<br>Existing loans — 10%<br>Business performance — 10%<br>Chama contributions — 10%<br>SACCO savings — 10%<br><br>Bands: Excellent 800+, Good 650–799, Fair 500–649, Poor below 500.<br><br>The important part is where those factors come from — four different modules. A member who looks thin-file in one world usually is not thin-file across all four, and that is the whole reason the modules share one database.<span class="src">Internal platform score. Not a CRB score. Does not guarantee any loan.</span>`},
+  {k:['45,000','45000','loan cost','cost me','interest','how much','repay'],
+   a:`<b>KSh 45,000 over 6 months at 1.5% per month, reducing balance:</b><br><br>Service fee KSh 450 (one-off, 1%)<br>Interest about KSh 2,362<br><b>Total repayable KSh 47,812</b><br>Roughly KSh 7,969 per month<br><br>Reducing balance matters — you pay interest on what you still owe, so repaying early costs less.<br><br>Before accepting, ask yourself the harder question: can you cover KSh 7,969 in a slow month, not just a good one? A loan you can only repay in a good month is a loan heading for arrears.<span class="src">Educational example. Your chama or SACCO sets its own rates.</span>`},
+  {k:['chama or sacco','which','difference','sacco vs','chama vs'],
+   a:`<b>They do different jobs, and most members eventually use both.</b><br><br><b>A chama</b> is small, informal and social — 12 to 30 people, fixed monthly contribution, quick loans decided by people who know you. Fast, flexible, limited in size.<br><br><b>A SACCO</b> is registered and regulated — share capital, fixed deposits, guarantor-backed loans up to three times your deposits, and statements a bank will accept. Slower, larger, more formal.<br><br>A successful chama can actually apply to become a SACCO once it reaches a certain size. Because both modules sit on one ledger here, a group can make that jump without losing its history — which is exactly what happens today when records live in a notebook.<span class="src">General explanation of Kenyan cooperative structures.</span>`},
+  {k:['kiswahili','swahili','eleza','habari'],
+   a:`<b>Karibu!</b> Naweza kueleza kwa Kiswahili.<br><br>Mfumo huu unaunganisha vikundi vinne: <b>chama</b>, <b>SACCO</b>, <b>biashara</b> na <b>huduma za serikali</b> — kwa akaunti moja na alama moja ya mikopo.<br><br>Unaweza kuuliza kuhusu:<br>• Michango na leja<br>• Mikopo na riba<br>• Alama ya mikopo (0–1000)<br>• Fursa za ufadhili wa serikali<br><br>Uliza swali lolote — nitajibu kwa lugha unayotumia.<span class="src">Localisation is a design commitment; this prototype demonstrates the pattern.</span>`},
+  {k:['funding','eligible','grant','uwezo','hustler','nyota','agpo','government','ready'],
+   a:`<b>Most applications fail on paperwork, not on merit.</b> Get these four in order first:<br><br>1. Registration certificate — current, not expired<br>2. KRA PIN plus a valid tax compliance certificate<br>3. Six months of financial records — module 8 produces these<br>4. County business permit<br><br>Then match the window to who leads the business: youth-led opens Nyota and the Youth Fund; women-led opens the Women Enterprise Fund; both, plus PWD, open AGPO procurement. Hustler Fund is open to individuals and micro businesses continuously.<br><br>Run the eligibility checker in module 5 — it asks one question at a time and tells you honestly when it cannot judge.<span class="src">Informational only. The system does not submit applications or guarantee approval.</span>`},
+  {k:['arrears','behind','late','miss','missed','cannot pay',"can't pay",'default'],
+   a:`<b>Speak to the committee before the due date, not after.</b> That single act changes the conversation from enforcement to arrangement.<br><br>Most chama and SACCO rules allow a restructure — longer term, smaller instalments — if it is requested before default. After default your options narrow and your guarantors get drawn in, which damages relationships as well as your score.<br><br>Two practical steps: ask in writing so it enters the record, and keep contributing something, even partially, so your savings history does not collapse alongside the loan.<span class="src">General guidance. Your group's constitution governs what is permitted.</span>`},
+  {k:['double','entry','ledger','debit','credit','balance','transaction'],
+   a:`<b>Double-entry means every shilling is written twice.</b> When you pay KSh 2,500, it is recorded once as money arriving (a debit) and once as your contribution being recognised (a credit). The two must match exactly or nothing is saved at all.<br><br>Why it matters to you: nobody can quietly change one number. To hide KSh 2,500 you would have to alter two linked records, and both carry a name and a timestamp.<br><br>Try it in module 8 — set the two amounts differently and watch the system refuse the write.<span class="src">Explains a feature you can test in this prototype.</span>`},
+  {k:['budget','save','saving','plan','money','how to save'],
+   a:`<b>A simple order that works on an irregular income:</b><br><br>Pay the chama or SACCO contribution first, on the agreed date — treat it as a bill, not as leftovers.<br>Keep one month of household costs as a buffer before investing anything.<br>Only then commit to new stock or equipment.<br><br>The order matters more than the amount. Most members who fall into arrears did not earn too little; they paid the group last, out of whatever was left.<span class="src">Educational guidance, not personalised financial advice.</span>`},
+  {k:['safe','secure','security','private','data','privacy'],
+   a:`<b>Three things protect your records:</b><br><br>Access is enforced server-side against your role and membership — not by hiding buttons. A modified app still cannot read another group's data.<br><br>Financial records are never deleted. A mistake creates a correcting entry citing a reason, and both stay visible.<br><br>Your group owns its data. You can export it, correct it, or withdraw consent and have personal data removed. Financial data is not sold, and protected attributes are never used in scoring.<span class="src">See module 10 for the full detail.</span>`},
+  {k:['what is a chama','chama','how does','explain','what is'],
+   a:`<b>A chama is a group that saves together</b> — usually 12 to 30 people contributing a fixed amount on a fixed schedule, then lending to each other or investing as a group.<br><br>They work because of social accountability: you repay because these are your neighbours. What they lack is a record anyone outside the group can verify.<br><br>That is what this system adds. The trust already exists — we are making the record worth something outside the room.<span class="src">General explanation.</span>`}
+];
+function answer(q){
+  const t=q.toLowerCase();let best=null,sc=0;
+  KB.forEach(e=>{const s=e.k.filter(k=>t.includes(k)).length;if(s>sc){sc=s;best=e;}});
+  if(best)return best.a;
+  return `I don't have a confident answer for that one, and I would rather say so than invent something about your money.<br><br>Here is what I can help with:<br>• How your credit score is built and how to raise it<br>• What a specific loan will actually cost<br>• The difference between a chama and a SACCO<br>• Which government fund fits your business<br>• What to do if you are falling behind on repayments<br><br>For anything legal, tax or regulatory, please check with a qualified professional or the official source.<span class="src">This prototype uses a small demonstration knowledge base, not a live AI provider.</span>`;
+}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat();}
+function sendChat(){
+  const inp=document.getElementById('chatInput');const q=inp.value.trim();if(!q)return;
+  me(q);inp.value='';typing(true);
+  setTimeout(()=>{typing(false);bot(answer(q));
+    sug(['How is my score built?','Chama or SACCO?','What if I fall behind?','Is my data safe?','Eleza kwa Kiswahili']);
+  },700+Math.random()*500);
+}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+</script>
+</body>
+</html>
